@@ -161,7 +161,8 @@ class Koi {
     this.speed = speed;
     this.dart = 0;
     this.angle = Math.random() * Math.PI * 2;
-    this.turn = 0;
+    this.spin = 0; // turning speed, eased so the swim stays smooth
+    this.drift = Math.random() * 100;
     const spot = freeSpot(length);
     this.x = spot.x;
     this.y = spot.y;
@@ -232,8 +233,9 @@ class Koi {
       if (!this.goal || Math.hypot(this.goal.x - this.x, this.goal.y - this.y) < this.length * 0.5) {
         this.goal = freeSpot(this.length, this);
       }
-      this.turn += (Math.random() - 0.5) * 1.5 * dt;
-      this.turn *= 0.97;
+      // slow lazy meander instead of random twitching
+      this.drift += dt * 0.35;
+      const meander = Math.sin(this.drift) * 0.35 + Math.sin(this.drift * 2.3 + 1.7) * 0.15;
       let gx = this.goal.x - this.x, gy = this.goal.y - this.y;
       const gl = Math.hypot(gx, gy) || 1;
       gx /= gl; gy /= gl;
@@ -245,14 +247,16 @@ class Koi {
         for (const q of o.points()) {
           const dx = head[0] - q[0], dy = head[1] - q[1];
           const d = Math.hypot(dx, dy) || 1;
-          if (d < reach) { const k = ((reach - d) / reach) * 3; gx += (dx / d) * k; gy += (dy / d) * k; }
+          if (d < reach) { const f = 1 - d / reach; const k = f * f * 2.5; gx += (dx / d) * k; gy += (dy / d) * k; }
         }
       }
-      want = Math.atan2(gy, gx) + this.turn;
+      want = Math.atan2(gy, gx) + meander;
     }
     const diff = Math.atan2(Math.sin(want - this.angle), Math.cos(want - this.angle));
-    const maxTurn = (1.3 + this.dart * 4) * dt;
-    this.angle += Math.max(-maxTurn, Math.min(maxTurn, diff));
+    const maxSpin = 0.9 + this.dart * 3.5;
+    const target = Math.max(-maxSpin, Math.min(maxSpin, diff * 1.4));
+    this.spin += (target - this.spin) * Math.min(1, dt * (2.2 + this.dart * 6));
+    this.angle += this.spin * dt;
   }
 
   update(dt) {
