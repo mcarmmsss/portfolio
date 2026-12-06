@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maria Carmerita Gaddi | Portfolio</title>
+  <meta name="description" content="Interior design portfolio of Maria Carmerita Gaddi, BS Interior Design, University of the Philippines Diliman.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Montaga&family=Nobile&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+    { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    } }
+  </script>
+</head>
+<body>
+  <canvas id="water" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <div class="header-tools">
+      <button class="icon-btn back-btn" aria-label="Back to top">
+        <svg viewBox="0 0 33 53" fill="none"><path d="M26.25 52.5L0 26.25L26.25 0L32.375 6.125L12.25 26.25L32.375 46.375L26.25 52.5Z" fill="currentColor"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+        <svg viewBox="0 0 76 76" fill="none"><path d="M9.5 38H66.5M9.5 19H66.5M9.5 57H66.5" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <nav aria-label="Main">
+      <ul class="nav-list" id="nav">
+        <li><a class="glass" data-scramble href="#plates">ID 31</a></li>
+        <li><a class="glass" data-scramble href="interior.html">Other Interior Design Works</a></li>
+        <li><a class="glass" data-scramble href="3d-works.html">3D Works</a></li>
+        <li><a class="glass" data-scramble href="other-works.html">Other Works</a></li>
+        <li><a class="glass" data-scramble href="#about">About Me</a></li>
+        <li><a class="glass" data-scramble href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="section cover" id="top">
+      <h1 class="cover-title" data-scramble data-scramble-load>Portfolio</h1>
+      <p class="cover-reflection" aria-hidden="true">Portfolio</p>
+    </section>
+
+    <section class="section plates" id="plates">
+      <h2 data-scramble>ID 31 Plates</h2>
+      <ul class="plate-grid"></ul>
+      <p class="year">2026</p>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="about-photo placeholder">Photo</div>
+      <h2 data-scramble>About Me</h2>
+      <p class="about-text col-1">[About me, part 1]</p>
+      <p class="about-text col-2">[About me, part 2]</p>
+    </section>
+
+    <section class="section contact" id="contact">
+      <h2 class="visually-hidden">Contact</h2>
+      <ul class="contact-links">
+        <li><a href="tel:+63" aria-label="Phone">
+          <svg class="ic-phone" viewBox="0 0 36 36" fill="none"><path d="M33 25.38v4.5a3 3 0 0 1-3.27 3c-4.62-.5-9.05-2.08-12.95-4.6a29.6 29.6 0 0 1-9-9A29.7 29.7 0 0 1 3.18 6.27 3 3 0 0 1 6.16 3h4.5a3 3 0 0 1 3 2.58c.19 1.44.54 2.85 1.05 4.21a3 3 0 0 1-.67 3.17l-1.9 1.9a24 24 0 0 0 9 9l1.9-1.9a3 3 0 0 1 3.17-.68c1.36.51 2.77.86 4.21 1.05A3 3 0 0 1 33 25.38Z" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a></li>
+        <li><a href="mailto:" aria-label="Email">
+          <svg class="ic-mail" viewBox="0 0 42 42" fill="none"><path d="M38.5 10.5C38.5 8.575 36.925 7 35 7H7C5.075 7 3.5 8.575 3.5 10.5M38.5 10.5V31.5C38.5 33.425 36.925 35 35 35H7C5.075 35 3.5 33.425 3.5 31.5V10.5M38.5 10.5L21 22.75L3.5 10.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a></li>
+        <li><a href="#" aria-label="Facebook" target="_blank" rel="noopener">
+          <svg class="ic-fb" viewBox="0 0 44 44" fill="none"><path d="M33 3.67h-5.5a9.17 9.17 0 0 0-9.17 9.16v5.5h-5.5v7.34h5.5v14.66h7.34V25.67h5.5L33 18.33h-7.33v-5.5a1.83 1.83 0 0 1 1.83-1.83H33V3.67Z" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a></li>
+        <li><a href="#" aria-label="Discord" target="_blank" rel="noopener">
+          <img class="ic-discord" src="assets/icons/discord.svg" alt="">
+        </a></li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="js/site.js"></script>
+  <script src="js/plates.js"></script>
+  <script type="module" src="js/water.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+[
+  {
+    "id": "1",
+    "title": "Plate 1",
+    "name": "Concept Board",
+    "year": "2026",
+    "class": "ID 31: Interior Design Presentation Methods and Techniques",
+    "software": "",
+    "image": "assets/plates/plate-1.jpg",
+    "tile": "assets/plates/plate-1-tile.jpg",
+    "description": "A Drop. The concept looks at the physics of a water drop to answer my client's three words: organized, spacious, functional. A drop pulls itself into a sphere, the most volume for the least surface, so the tensile canopy and metal sphere stand for function. Light bending through a drop makes a small thing feel bigger, shown in the caustic reflections and the curved entrance. The nautilus shell and the ripples bring order through radial geometry."
+  },
+  {
+    "id": "2",
+    "title": "Plate 2",
+    "name": "Rendered Floor Plan",
+    "year": "2026",
+    "class": "ID 31: Interior Design Presentation Methods and Techniques",
+    "software": "",
+    "image": "assets/plates/plate-2.jpg",
+    "tile": "assets/plates/plate-2-tile.jpg",
+    "description": "The zoning works like ripples from a centre point. Living, dining and kitchen sit around the middle of the unit and the private and utility areas move outward from there, so circulation stays clear and every zone has its own place."
+  },
+  {
+    "id": "2.1",
+    "title": "Plate 2.1",
+    "name": "Floor Plan (Revised)",
+    "year": "2026",
+    "class": "ID 31: Interior Design Presentation Methods and Techniques",
+    "software": "",
+    "image": "assets/plates/plate-2-1.jpg",
+    "tile": "assets/plates/plate-2-1-tile.jpg",
+    "description": "The revised plan, which became the base of the maquette. It adds a built-in media board with a rotating TV panel between living and dining, a round shelf column, a quartz counter with a bar overhang, and a gym corner off the bedroom."
+  },
+  {
+    "id": "3",
+    "title": "Plate 3",
+    "name": "Annotated Elevations",
+    "year": "2026",
+    "class": "ID 31: Interior Design Presentation Methods and Techniques",
+    "software": "",
+    "image": "assets/plates/plate-3-1.jpg",
+    "images": ["assets/plates/plate-3-1.jpg", "assets/plates/plate-3-2.jpg"],
+    "tile": "assets/plates/plate-3-tile.jpg",
+    "description": "Elevations A and B with full material notes. My client is short and often feels her space was built for tall people, so the key heights, the media board and the round shelf column were set around her reach."
+  },
+  {
+    "id": "4",
+    "title": "Plate 4",
+    "name": "Rendered Perspectives",
+    "year": "2026",
+    "class": "ID 31: Interior Design Presentation Methods and Techniques",
+    "software": "",
+    "image": "assets/plates/plate-4-1.jpg",
+    "images": ["assets/plates/plate-4-1.jpg", "assets/plates/plate-4-2.jpg"],
+    "tile": "assets/plates/plate-4-tile.jpg",
+    "description": "Kitchen and gym perspectives, showing the mood and the light and how the rooms stay open and spacious."
+  },
+  {
+    "id": "5",
+    "title": "Plate 5",
+    "name": "Material Board",
+    "year": "2026",
+    "class": "ID 31: Interior Design Presentation Methods and Techniques",
+    "software": "",
+    "image": "assets/plates/plate-5.jpg",
+    "tile": "assets/plates/plate-5-tile.jpg",
+    "description": "Blue and orange are complementary: the orange gives a warm centre against the cool tones of the space. LVT runs through the main circulation for a seamless look and durability, anti-slip matting covers the gym, and velvet adds depth."
+  },
+  {
+    "id": "6",
+    "title": "Plate 6",
+    "name": "Rendered Maquette",
+    "year": "2026",
+    "class": "ID 31: Interior Design Presentation Methods and Techniques",
+    "software": "",
+    "image": "assets/plates/plate-6-1.jpg",
+    "images": ["assets/plates/plate-6-1.jpg", "assets/plates/plate-6-2.jpg", "assets/plates/plate-6-3.jpg", "assets/plates/plate-6-4.jpg", "assets/plates/plate-6-5.jpg", "assets/plates/plate-6-6.jpg"],
+    "tile": "assets/plates/plate-6-tile.jpg",
+    "description": "The final scale model, built on the revised plan. A walk through the unit from the entrance to the private rooms, with the furniture, finishes and colours in place."
+  }
+]
