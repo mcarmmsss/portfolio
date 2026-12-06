@@ -19,13 +19,33 @@ const camera = new THREE.OrthographicCamera(0, 1, 0, 1, -2000, 2000);
 let W = 0, H = 0;
 const clock = new THREE.Clock();
 
-// ---------- pond (flat colour from the figma) ----------
+// ---------- light ----------
+// sunlight focused by the moving surface: bright wavy lines that drift over
+// the pond floor and over the fish backs
+const CAUSTIC = `
+  float caustic(vec2 uv, float t) {
+    vec2 p = uv * 6.2831 - 250.0;
+    vec2 i = p;
+    float c = 1.0;
+    for (int n = 0; n < 4; n++) {
+      float tt = t * (1.0 - 3.5 / float(n + 1));
+      i = p + vec2(cos(tt - i.x) + sin(tt + i.y), sin(tt - i.y) + cos(tt + i.x));
+      c += 1.0 / length(vec2(p.x / (sin(i.x + tt) / 0.005), p.y / (cos(i.y + tt) / 0.005)));
+    }
+    c /= 4.0;
+    c = 1.17 - pow(c, 1.4);
+    return clamp(pow(abs(c), 8.0), 0.0, 1.5);
+  }
+`;
+const shared = {
+  uTime: { value: 0 },
+  uRes: { value: new THREE.Vector2(1, 1) },
+  uBufH: { value: 1 },
+};
+
+// ---------- pond floor (flat colour from the figma, lit from the upper left) ----------
 const bgMat = new THREE.ShaderMaterial({
-  uniforms: {
-    uTime: { value: 0 },
-    uRes: { value: new THREE.Vector2(1, 1) },
-    uTop: { value: new THREE.Color('#2C3B4E') },
-  },
+  uniforms: { uTime: shared.uTime, uRes: shared.uRes, uTop: { value: new THREE.Color('#2C3B4E') } },
   vertexShader: `
     varying vec2 vUv;
     void main() { vUv = uv; gl_Position = vec4(position.xy * 2.0, 0.0, 1.0); }
@@ -33,32 +53,17 @@ const bgMat = new THREE.ShaderMaterial({
   fragmentShader: `
     uniform vec3 uTop; uniform vec2 uRes; uniform float uTime;
     varying vec2 vUv;
-
-    float caustic(vec2 p, float t) {
-      float c = 0.0;
-      for (int i = 0; i < 3; i++) {
-        float fi = float(i);
-        p += vec2(sin(p.y * 1.7 + t * 0.6 + fi), cos(p.x * 1.5 - t * 0.5 + fi * 1.3)) * 0.35;
-        c += abs(sin(p.x + p.y * 0.6 + t * 0.3));
-      }
-      return pow(1.0 - c / 3.0, 6.0);
-    }
-
+    ${CAUSTIC}
     void main() {
       vec2 p = vec2(vUv.x * uRes.x / uRes.y, vUv.y);
-      // value falls off from the top, deeper at the bottom
-      float v = mix(0.66, 1.08, smoothstep(0.0, 1.0, vUv.y));
-      // a pool of light hitting the water from the upper left
+      float v = mix(0.7, 1.06, smoothstep(0.0, 1.0, vUv.y));
+      // broad light from the upper left, fading towards the far corner
       vec2 sunPos = vec2(0.22 * uRes.x / uRes.y, 1.08);
-      float pool = exp(-dot(p - sunPos, p - sunPos) / 0.42);
-      // a long diagonal beam through it
-      vec2 dir = normalize(vec2(1.0, -0.62));
-      vec2 rel = p - sunPos;
-      float along = dot(rel, dir);
-      float beam = exp(-pow(rel.x * dir.y - rel.y * dir.x, 2.0) / 0.05) * smoothstep(1.6, 0.0, along) * step(0.0, along);
-      vec3 col = uTop * v;
-      col += vec3(0.62, 0.72, 0.86) * (pool * 0.16 + beam * 0.05);
-      col += vec3(0.8, 0.88, 1.0) * caustic(p * 11.0, uTime) * (0.015 + pool * 0.05);
+      float pool = exp(-dot(p - sunPos, p - sunPos) / 0.6);
+      vec3 col = uTop * v + vec3(0.55, 0.66, 0.8) * pool * 0.12;
+      // caustics everywhere, stronger where the light is
+      float c = caustic(p * 1.6 + vec2(0.0, uTime * 0.01), uTime * 0.32);
+      col += vec3(0.78, 0.86, 0.95) * c * (0.05 + pool * 0.1);
       gl_FragColor = vec4(col, 1.0);
       #include <colorspace_fragment>
     }
@@ -70,13 +75,16 @@ bg.frustumCulled = false;
 bg.renderOrder = 0;
 scene.add(bg);
 
-// ---------- ripples (drawn on top of the fish, like the surface) ----------
+// ---------- water surface (on top of the fish) ----------
+// a gently moving height field plus click ripples; its slopes catch the sun,
+// so faces tilted towards the light brighten, faces away darken, and steep
+// bits flash small glints
 const MAX_RIPPLES = 14;
 const ripples = Array.from({ length: MAX_RIPPLES }, () => new THREE.Vector4(0, 0, -100, 0));
 let rippleIdx = 0;
 
 const rippleMat = new THREE.ShaderMaterial({
-  uniforms: { uTime: { value: 0 }, uR: { value: ripples } },
+  uniforms: { uTime: shared.uTime, uRes: shared.uRes, uR: { value: ripples } },
   vertexShader: `
     varying vec2 vP;
     void main() {
@@ -86,20 +94,55 @@ const rippleMat = new THREE.ShaderMaterial({
     }
   `,
   fragmentShader: `
-    uniform float uTime; uniform vec4 uR[${MAX_RIPPLES}];
+    uniform float uTime; uniform vec2 uRes; uniform vec4 uR[${MAX_RIPPLES}];
     varying vec2 vP;
-    void main() {
-      float a = 0.0;
+
+    float waves(vec2 p) {
+      float t = uTime;
+      float h = 0.0;
+      h += sin(dot(p, vec2(0.0061, 0.0023)) + t * 0.55) * 1.0;
+      h += sin(dot(p, vec2(-0.0042, 0.0071)) + t * 0.42) * 0.8;
+      h += sin(dot(p, vec2(0.0113, -0.0057)) + t * 0.83) * 0.45;
+      h += sin(dot(p, vec2(0.0171, 0.0129)) - t * 1.05) * 0.25;
+      h += sin(dot(p, vec2(-0.0263, 0.0187)) + t * 1.4) * 0.12;
+      return h * 6.0;
+    }
+
+    float rings(vec2 p) {
+      float h = 0.0;
       for (int i = 0; i < ${MAX_RIPPLES}; i++) {
         vec4 r = uR[i];
         float age = uTime - r.z;
         if (age < 0.0 || age > 4.0) continue;
         float rad = age * 170.0;
-        float x = distance(vP, r.xy) - rad;
-        float ring = exp(-x * x / 1800.0) * (0.55 + 0.45 * cos(x * 0.13));
-        a += ring * r.w * exp(-age * 1.15) / (1.0 + rad * 0.004);
+        float x = distance(p, r.xy) - rad;
+        h += exp(-x * x / 2400.0) * sin(x * 0.11) * r.w * exp(-age * 1.0) / (1.0 + rad * 0.004);
       }
-      gl_FragColor = vec4(0.85, 0.82, 0.76, clamp(a * 0.32, 0.0, 0.55));
+      return h * 14.0;
+    }
+
+    float height(vec2 p) { return waves(p) + rings(p); }
+
+    void main() {
+      float e = 3.0;
+      float h0 = height(vP);
+      vec2 g = vec2(height(vP + vec2(e, 0.0)) - h0, height(vP + vec2(0.0, e)) - h0) / e;
+      vec3 n = normalize(vec3(-g * 2.2, 1.0));
+      // sun up and to the left of the screen (y runs down the page)
+      vec3 L = normalize(vec3(-0.35, -0.5, 1.0));
+      float facing = dot(n.xy, normalize(L.xy)) * 3.0;
+      vec3 H = normalize(L + vec3(0.0, 0.0, 1.0));
+      float glint = pow(max(dot(n, H), 0.0), 900.0);
+      // light falls off away from the sun's side
+      vec2 q = vP / uRes.y;
+      float reach = mix(1.0, 0.45, smoothstep(0.0, 1.6, length(q - vec2(0.2 * uRes.x / uRes.y, 0.0))));
+      vec3 col;
+      float a;
+      if (facing > 0.0) { col = vec3(0.86, 0.91, 1.0); a = facing * 0.16 * reach; }
+      else { col = vec3(0.05, 0.08, 0.13); a = -facing * 0.12; }
+      col = mix(col, vec3(1.0, 0.97, 0.9), clamp(glint * 2.0, 0.0, 1.0));
+      a = clamp(a + glint * 0.8 * reach, 0.0, 0.75);
+      gl_FragColor = vec4(col, a);
       #include <colorspace_fragment>
     }
   `,
@@ -115,6 +158,20 @@ scene.add(rippleMesh);
 function addRipple(x, y, strength) {
   ripples[rippleIdx].set(x, y, clock.elapsedTime, strength);
   rippleIdx = (rippleIdx + 1) % MAX_RIPPLES;
+}
+
+// caustic light on the fish too (screen space, so it lines up with the floor)
+function causticSkin(m) {
+  m.onBeforeCompile = (sh) => {
+    sh.uniforms.uTime = shared.uTime;
+    sh.uniforms.uBufH = shared.uBufH;
+    sh.fragmentShader = sh.fragmentShader
+      .replace('#include <common>', '#include <common>\nuniform float uTime;\nuniform float uBufH;\n' + CAUSTIC)
+      .replace('#include <opaque_fragment>', `
+        vec2 cq = gl_FragCoord.xy / uBufH;
+        outgoingLight += diffuseColor.rgb * caustic(cq * 1.6 + vec2(0.02, uTime * 0.01 + 0.015), uTime * 0.32) * 0.55;
+        #include <opaque_fragment>`);
+  };
 }
 
 // ---------- koi ----------
@@ -176,7 +233,7 @@ class Koi {
       o.material = o.material.clone();
       o.material.side = THREE.DoubleSide; // the page camera is mirrored on y
       const m = o.material;
-      if (m.name === 'KoiSkin') { m.map = skin(pattern); m.roughness = 0.42; }
+      if (m.name === 'KoiSkin') { m.map = skin(pattern); m.roughness = 0.42; causticSkin(m); }
       if (m.name === 'Koi_Fin') { m.color.set(0xf4f2ee); m.opacity = 0.72; m.roughness = 0.25; }
     });
 
@@ -207,10 +264,10 @@ class Koi {
     this.mixer.stopAllAction();
   }
 
-  // points along the body, head first
+  // points along the spine, head first
   points() {
-    const c = Math.cos(this.angle), n = Math.sin(this.angle), h = this.length * 0.4;
-    return [[this.x + c * h, this.y + n * h], [this.x, this.y], [this.x - c * h, this.y - n * h]];
+    const c = Math.cos(this.angle), n = Math.sin(this.angle), L = this.length;
+    return [0.45, 0.22, 0, -0.22, -0.42].map((k) => [this.x + c * L * k, this.y + n * L * k]);
   }
 
   hit(px, py) {
@@ -241,21 +298,32 @@ class Koi {
       let gx = this.goal.x - this.x, gy = this.goal.y - this.y;
       const gl = Math.hypot(gx, gy) || 1;
       gx /= gl; gy /= gl;
-      // keep clear of the other fish, body to body
-      const [head] = this.points();
+      // keep clear of the other fish: look a little ahead of the head
+      // and turn away from the nearest part of any body in the way
+      const c = Math.cos(this.angle), n = Math.sin(this.angle);
+      const look = this.length * 0.35;
+      const probes = [this.points()[0], [this.x + c * (this.length * 0.45 + look), this.y + n * (this.length * 0.45 + look)]];
+      this.blocked = 0;
       for (const o of fish) {
         if (o === this) continue;
-        const reach = (this.length + o.length) * 0.32;
-        for (const q of o.points()) {
-          const dx = head[0] - q[0], dy = head[1] - q[1];
-          const d = Math.hypot(dx, dy) || 1;
-          if (d < reach) { const f = 1 - d / reach; const k = f * f * 2.5; gx += (dx / d) * k; gy += (dy / d) * k; }
+        const reach = (this.length + o.length) * 0.4;
+        for (const pr of probes) {
+          for (const q of o.points()) {
+            const dx = pr[0] - q[0], dy = pr[1] - q[1];
+            const d = Math.hypot(dx, dy) || 1;
+            if (d < reach) {
+              const f = 1 - d / reach;
+              const k = f * f * 6;
+              gx += (dx / d) * k; gy += (dy / d) * k;
+              this.blocked = Math.max(this.blocked, f);
+            }
+          }
         }
       }
       want = Math.atan2(gy, gx) + meander;
     }
     const diff = Math.atan2(Math.sin(want - this.angle), Math.cos(want - this.angle));
-    const maxSpin = 0.9 + this.dart * 3.5;
+    const maxSpin = 0.9 + this.dart * 3.5 + (this.blocked || 0) * 1.6;
     const target = Math.max(-maxSpin, Math.min(maxSpin, diff * 1.4));
     this.spin += (target - this.spin) * Math.min(1, dt * (2.2 + this.dart * 6));
     this.angle += this.spin * dt;
@@ -263,22 +331,46 @@ class Koi {
 
   update(dt) {
     this.dart = Math.max(0, this.dart - dt * 0.7);
-    const speed = this.speed * (1 + this.dart * 2.5);
+    const speed = this.speed * (1 + this.dart * 2.5) * (1 - (this.blocked || 0) * 0.55);
     this.steer(dt);
     this.x += Math.cos(this.angle) * speed * dt;
     this.y += Math.sin(this.angle) * speed * dt;
 
+    this.mixer.timeScale = 0.5 + 2.7 * speed / this.length;
+    this.mixer.update(dt);
+  }
+
+  place() {
     this.root.position.set(this.x, this.y, 0);
     this.root.rotation.z = this.angle - Math.PI / 2;
     this.shadow.position.set(this.x + this.length * 0.08, this.y + this.length * 0.12, -1);
     this.shadow.rotation.z = this.angle;
-
-    this.mixer.timeScale = 0.5 + 2.7 * speed / this.length;
-    this.mixer.update(dt);
   }
 }
 
 let fish = [];
+
+// bodies never pass through each other: push apart any spine points that get too close
+function separate(dt) {
+  for (let i = 0; i < fish.length; i++) {
+    for (let j = i + 1; j < fish.length; j++) {
+      const a = fish[i], b = fish[j];
+      const gap = (a.length + b.length) * 0.17;
+      let px = 0, py = 0;
+      const pa = a.points(), pb = b.points();
+      for (const p of pa) for (const q of pb) {
+        const dx = p[0] - q[0], dy = p[1] - q[1];
+        const d = Math.hypot(dx, dy) || 0.001;
+        if (d < gap) { const k = (gap - d) / d; px += dx * k; py += dy * k; }
+      }
+      if (px || py) {
+        const m = Math.min(1, dt * 8) * 0.5;
+        a.x += px * m; a.y += py * m;
+        b.x -= px * m; b.y -= py * m;
+      }
+    }
+  }
+}
 
 function freeSpot(len, self) {
   const pad = len * 0.35;
@@ -319,20 +411,11 @@ new GLTFLoader().load('assets/koi/koi.glb', (gltf) => {
     len: size.z,
   };
   makeFish();
-  if (reduceMotion) { for (const f of fish) f.update(0.016); renderer.render(scene, camera); }
+  if (reduceMotion) { for (const f of fish) { f.update(0.016); f.place(); } renderer.render(scene, camera); }
 });
 
 // ---------- input ----------
-let lastRipple = { x: -999, y: -999, t: 0 };
-
-addEventListener('pointermove', (e) => {
-  const now = clock.elapsedTime;
-  if (Math.hypot(e.clientX - lastRipple.x, e.clientY - lastRipple.y) > 70 && now - lastRipple.t > 0.12) {
-    addRipple(e.clientX, e.clientY, 0.45);
-    lastRipple = { x: e.clientX, y: e.clientY, t: now };
-  }
-}, { passive: true });
-
+// ripples only where the water is clicked or tapped
 addEventListener('pointerdown', (e) => {
   addRipple(e.clientX, e.clientY, 1.0);
   for (const f of fish) if (f.hit(e.clientX, e.clientY)) f.startle(e.clientX, e.clientY);
@@ -344,7 +427,8 @@ function resize() {
   W = innerWidth; H = innerHeight;
   renderer.setSize(W, H, false);
   camera.right = W; camera.bottom = H; camera.updateProjectionMatrix();
-  bgMat.uniforms.uRes.value.set(W, H);
+  shared.uRes.value.set(W, H);
+  shared.uBufH.value = renderer.getDrawingBufferSize(new THREE.Vector2()).y;
   rippleMesh.scale.set(W, H, 1);
   rippleMesh.position.set(W / 2, H / 2, 0);
   if (!fish.length || wasSmall !== isSmall()) makeFish();
@@ -355,14 +439,15 @@ resize();
 function tick() {
   const dt = Math.min(clock.getDelta(), 0.05);
   const t = clock.elapsedTime;
-  bgMat.uniforms.uTime.value = t;
-  rippleMat.uniforms.uTime.value = t;
+  shared.uTime.value = t;
   for (const f of fish) f.update(dt);
+  separate(dt);
+  for (const f of fish) f.place();
   renderer.render(scene, camera);
 }
 
 if (reduceMotion) {
-  for (const f of fish) f.update(0.016);
+  for (const f of fish) { f.update(0.016); f.place(); }
   renderer.render(scene, camera);
   addEventListener('resize', () => renderer.render(scene, camera));
 } else {

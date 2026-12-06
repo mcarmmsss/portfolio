@@ -44,12 +44,15 @@
     phone.addEventListener('change', closeMenu);
   }
 
-  // font scramble
-  var GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-
+  // font scramble: each word shuffles through its own letters
   function scramble(el, duration) {
     if (reduce || el._busy) return;
     var target = el.dataset.text || (el.dataset.text = el.textContent);
+    // letters of the word each character belongs to
+    var pools = [];
+    target.split(/(\s+)/).forEach(function (w) {
+      for (var j = 0; j < w.length; j++) pools.push(w);
+    });
     var start = performance.now();
     el._busy = true;
     (function frame(now) {
@@ -58,7 +61,8 @@
       for (var i = 0; i < target.length; i++) {
         var c = target[i];
         var settle = (i / target.length) * 0.7 + 0.3;
-        out += (c === ' ' || p >= settle) ? c : GLYPHS[(Math.random() * GLYPHS.length) | 0];
+        var w = pools[i];
+        out += (/\s/.test(c) || p >= settle) ? c : w[(Math.random() * w.length) | 0];
       }
       el.textContent = out;
       if (p < 1) requestAnimationFrame(frame);
