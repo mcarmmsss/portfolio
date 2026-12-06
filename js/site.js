@@ -82,5 +82,17 @@
       });
     }, { threshold: 0.6 });
     document.querySelectorAll('h2[data-scramble]').forEach(function (h) { io.observe(h); });
+
+    // underline the menu link for the section on screen
+    var links = {};
+    document.querySelectorAll('.nav-list a[href^="#"]').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        for (var k in links) links[k].removeAttribute('aria-current');
+        if (links[en.target.id]) links[en.target.id].setAttribute('aria-current', 'true');
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('main > section[id]').forEach(function (s) { spy.observe(s); });
   }
 })();
