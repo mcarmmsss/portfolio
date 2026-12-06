@@ -127,37 +127,24 @@ a:focus-visible, button:focus-visible { outline: 1px solid var(--flame); outline
   min-height: 100svh;
   pointer-events: none;
 }
+/* title and reflection are exported straight from the figma file (assets/figma) */
 .cover-title, .cover-reflection {
   position: absolute;
-  left: 50%;
   margin: 0;
-  font-family: var(--font-nav);
-  font-weight: 400;
-  line-height: 1;
-  white-space: nowrap;
-  background: linear-gradient(170deg, var(--pebble) 0%, var(--flame) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-.cover-title, .cover-reflection {
-  font-size: calc(249.4 * var(--u));
-  letter-spacing: 0.043em;
-  margin-left: 0.0215em; /* letter-spacing adds space after the last letter */
+  display: block;
+  user-select: none;
 }
 .cover-title {
-  /* baseline sits at y=640 of the figma frame */
-  top: calc(439.7 * var(--u));
-  transform: translateX(-50%);
+  left: calc(444 * var(--u));
+  top: calc(454 * var(--u));
+  width: calc(1031.8 * var(--u));
   pointer-events: auto;
 }
+.cover-title svg { display: block; width: 100%; height: auto; overflow: visible; }
 .cover-reflection {
-  /* flipped around its own baseline, figma baseline at y=787.7 */
-  top: calc(587.1 * var(--u));
-  transform-origin: 50% calc(200.6 * var(--u));
-  transform: translateX(-50%) scaleY(-0.448);
-  opacity: 0.4;
-  user-select: none;
+  left: calc(462 * var(--u));
+  top: calc(701 * var(--u));
+  width: calc(1020 * var(--u));
 }
 
 /* ---------- ID 31 plates ---------- */
@@ -599,9 +586,8 @@ body.viewing { overflow: hidden; }
   .nav-open .nav-list { opacity: 1; visibility: visible; }
   .nav-hidden .nav-list { opacity: 0; }
 
-  .cover-title, .cover-reflection { font-size: 17vw; }
-  .cover-title { top: 36svh; }
-  .cover-reflection { top: calc(36svh + 10vw); transform-origin: 50% 13.7vw; }
+  .cover-title { left: 14.85vw; width: 70.3vw; top: 36svh; }
+  .cover-reflection { left: 16.1vw; width: 69.5vw; top: calc(36svh + 16.8vw); }
   .scroll-hint {
     display: block;
     position: absolute;

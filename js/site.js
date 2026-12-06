@@ -78,6 +78,51 @@
     }
   });
 
+  // the cover title is the figma artwork itself, so it scrambles by
+  // swapping its own letter shapes between places
+  var cover = document.querySelector('.cover-title svg');
+  if (cover) {
+    var NS = 'http://www.w3.org/2000/svg';
+    var glyphs = [].slice.call(cover.querySelectorAll('path'));
+    var slots = [], uses = [];
+    glyphs.forEach(function (g, i) { g.id = g.id || 'cg' + i; });
+    var layer = document.createElementNS(NS, 'g');
+    cover.appendChild(layer);
+
+    var scrambleCover = function (duration) {
+      if (reduce || cover._busy) return;
+      if (!slots.length) {
+        glyphs.forEach(function (g) { var b = g.getBBox(); slots.push({ x: b.x, w: b.width }); });
+        glyphs.forEach(function () { var u = document.createElementNS(NS, 'use'); layer.appendChild(u); uses.push(u); });
+      }
+      var n = glyphs.length, start = performance.now(), last = 0;
+      cover._busy = true;
+      (function frame(now) {
+        var p = Math.min(1, (now - start) / duration);
+        if (now - last > 45) {
+          last = now;
+          for (var i = 0; i < n; i++) {
+            var settled = p >= (i / n) * 0.7 + 0.3;
+            glyphs[i].style.visibility = settled ? '' : 'hidden';
+            if (settled) { uses[i].removeAttribute('href'); continue; }
+            var j = (Math.random() * n) | 0;
+            var dx = slots[i].x + slots[i].w / 2 - (slots[j].x + slots[j].w / 2);
+            uses[i].setAttribute('href', '#' + glyphs[j].id);
+            uses[i].setAttribute('transform', 'translate(' + dx.toFixed(1) + ' 0)');
+          }
+        }
+        if (p < 1) requestAnimationFrame(frame);
+        else {
+          glyphs.forEach(function (g) { g.style.visibility = ''; });
+          uses.forEach(function (u) { u.removeAttribute('href'); });
+          cover._busy = false;
+        }
+      })(start);
+    };
+    scrambleCover(1300);
+    cover.parentNode.addEventListener('mouseenter', function () { scrambleCover(550); });
+  }
+
   // headings scramble once when they scroll into view
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
