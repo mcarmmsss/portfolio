@@ -370,8 +370,8 @@ body.light { background: var(--pebble); color: var(--blue-deep); }
 .plate-next svg { width: calc(20 * var(--u)); height: calc(32 * var(--u)); min-width: 12px; min-height: 19px; color: var(--blue-deep); transition: transform 0.25s; }
 .plate-next:hover svg { transform: translateX(4px); }
 
-/* ---------- gallery pages (3D works, other works, interior) ---------- */
-.works-page { position: relative; min-height: 100vh; min-height: 100svh; }
+/* ---------- gallery sections (interior, 3D works, other works) ---------- */
+.works-page { min-height: var(--section-h); }
 .page-title {
   position: absolute;
   left: 0; right: 0;
@@ -621,14 +621,13 @@ body.viewing { overflow: hidden; }
   .plate-info { margin-top: 24px; }
   .plate-desc { text-align: left; line-height: 1.5; }
   .plate-next { align-self: flex-end; margin-top: 32px; gap: 12px; }
-  .light .back-btn, .light .back-link, .inner .back-link { visibility: visible; }
+  .light .back-btn, .light .back-link { visibility: visible; }
   .contact-links { justify-content: center; gap: 44px; }
   .ic-phone { width: 30px; height: 30px; }
   .ic-mail { width: 34px; height: 34px; }
   .ic-fb { width: 34px; height: 34px; }
   .ic-discord { width: 38px; height: 28px; }
   .works-page { padding: 96px 16px 48px; }
-  .inner .site-header { background: rgba(44, 59, 78, 0.94); }
   .page-title, .works-page.has-strip .page-title { position: static; margin-bottom: 20px; }
   .mosaic { position: static; transform: none; grid-template-columns: 1fr 1fr; grid-auto-rows: 34vw; grid-auto-flow: dense; gap: 10px; padding: 0; }
   .work-line { opacity: 1; transform: none; }

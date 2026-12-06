@@ -1,13 +1,11 @@
-// Gallery pages (3D Works, Other Works, Other Interior Design Works).
-// Each page reads data/<data-works>.json. Leave "image" empty to show a grey placeholder.
+// Gallery sections (Other Interior Design Works, 3D Works, Other Works).
+// Each section reads data/<data-works>.json. Leave "image" empty to show a grey placeholder.
 (function () {
-  var name = document.body.dataset.works;
-  if (!name) return;
-
-  var mosaic = document.querySelector('.mosaic');
-  var strip = document.querySelector('.strip');
-  var caption = document.querySelector('.strip-caption');
+  var sections = document.querySelectorAll('[data-works]');
   var view = document.querySelector('.work-view');
+  if (!sections.length || !view) return;
+
+  var lists = {};
   var items = [];
   var current = 0;
 
@@ -31,28 +29,31 @@
       media(w, 'work-media') + '<span class="work-line">' + esc(line(w)) + '</span></button></li>';
   }
 
-  fetch('data/' + name + '.json')
-    .then(function (r) { return r.json(); })
-    .then(function (data) {
-      items = data.items || [];
-      if (mosaic) mosaic.innerHTML = items.map(card).join('');
-      if (strip) {
-        strip.innerHTML = items.map(card).join('');
+  sections.forEach(function (sec) {
+    var name = sec.dataset.works;
+    var grid = sec.querySelector('.mosaic, .strip');
+    var caption = sec.querySelector('.strip-caption');
+
+    fetch('data/' + name + '.json')
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        lists[name] = data.items || [];
+        grid.innerHTML = lists[name].map(card).join('');
         if (caption) caption.textContent = data.intro || '';
-      }
+      });
+
+    sec.addEventListener('click', function (e) {
+      var b = e.target.closest('.work');
+      if (b) open(lists[name], +b.dataset.i);
     });
 
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest('.work');
-    if (b) open(+b.dataset.i);
-  });
-
-  // strip arrows: one card at a time
-  document.querySelectorAll('.strip-arrow').forEach(function (a) {
-    a.addEventListener('click', function () {
-      var c = strip.querySelector('li');
-      var step = c ? c.getBoundingClientRect().width : 300;
-      strip.scrollBy({ left: a.classList.contains('next') ? step : -step, behavior: 'smooth' });
+    // strip arrows: one card at a time
+    sec.querySelectorAll('.strip-arrow').forEach(function (a) {
+      a.addEventListener('click', function () {
+        var c = grid.querySelector('li');
+        var step = c ? c.getBoundingClientRect().width : 300;
+        grid.scrollBy({ left: a.classList.contains('next') ? step : -step, behavior: 'smooth' });
+      });
     });
   });
 
@@ -66,7 +67,8 @@
     view.querySelector('.work-big').innerHTML = media(w, 'work-big-media');
   }
 
-  function open(i) {
+  function open(list, i) {
+    items = list;
     current = i;
     fill();
     if (view.showModal) view.showModal(); else view.setAttribute('open', '');
@@ -82,16 +84,14 @@
     fill();
   }
 
-  if (view) {
-    view.addEventListener('close', function () { document.body.classList.remove('viewing'); });
-    view.querySelector('.work-close').addEventListener('click', close);
-    view.querySelector('.view-arrow.prev').addEventListener('click', function () { step(-1); });
-    view.querySelector('.view-arrow.next').addEventListener('click', function () { step(1); });
-    // click on the dimmed backdrop closes it
-    view.addEventListener('click', function (e) { if (e.target === view) close(); });
-    view.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowLeft') step(-1);
-      if (e.key === 'ArrowRight') step(1);
-    });
-  }
+  view.addEventListener('close', function () { document.body.classList.remove('viewing'); });
+  view.querySelector('.work-close').addEventListener('click', close);
+  view.querySelector('.view-arrow.prev').addEventListener('click', function () { step(-1); });
+  view.querySelector('.view-arrow.next').addEventListener('click', function () { step(1); });
+  // click on the dimmed backdrop closes it
+  view.addEventListener('click', function (e) { if (e.target === view) close(); });
+  view.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') step(-1);
+    if (e.key === 'ArrowRight') step(1);
+  });
 })();
