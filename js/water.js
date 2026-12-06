@@ -7,8 +7,10 @@ const canvas = document.getElementById('water');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isSmall = () => innerWidth < 760;
 
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+// phones: lower resolution, no antialias (saves battery)
+const phone = matchMedia('(max-width: 900px)').matches;
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: !phone, alpha: false, powerPreference: phone ? 'low-power' : 'default' });
+renderer.setPixelRatio(phone ? Math.min(devicePixelRatio, 1.25) : Math.min(devicePixelRatio, 2));
 
 const scene = new THREE.Scene();
 // screen-space camera: 1 unit = 1 css pixel, y goes down like the page

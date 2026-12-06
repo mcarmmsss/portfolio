@@ -27,7 +27,7 @@
   function buildGrid(plates) {
     grid.innerHTML = plates.map(function (p, i) {
       return '<li><a href="plate.html?p=' + encodeURIComponent(p.id) + '" style="--i:' + i + '" aria-label="' + esc(p.title + ': ' + p.name) + '">' +
-        media(p, 'tile') + '</a></li>';
+        media(p, 'tile') + '<span class="plate-cap">' + esc(p.title + ' · ' + p.name) + '</span></a></li>';
     }).join('');
   }
 
