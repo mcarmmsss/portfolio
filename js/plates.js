@@ -73,10 +73,5 @@
     var link = page.querySelector('.plate-next');
     link.href = 'plate.html?p=' + encodeURIComponent(next.id);
     link.querySelector('span').textContent = next.title;
-
-    // let the scramble effect pick up the new title
-    var t = page.querySelector('.plate-title');
-    delete t.dataset.text;
-    t.dispatchEvent(new Event('mouseenter'));
   }
 })();
