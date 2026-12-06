@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const canvas = document.getElementById('water');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -28,12 +29,35 @@ const bgMat = new THREE.ShaderMaterial({
     void main() { vUv = uv; gl_Position = vec4(position.xy * 2.0, 0.0, 1.0); }
   `,
   fragmentShader: `
-    uniform vec3 uTop;
+    uniform vec3 uTop; uniform vec2 uRes; uniform float uTime;
     varying vec2 vUv;
+
+    float caustic(vec2 p, float t) {
+      float c = 0.0;
+      for (int i = 0; i < 3; i++) {
+        float fi = float(i);
+        p += vec2(sin(p.y * 1.7 + t * 0.6 + fi), cos(p.x * 1.5 - t * 0.5 + fi * 1.3)) * 0.35;
+        c += abs(sin(p.x + p.y * 0.6 + t * 0.3));
+      }
+      return pow(1.0 - c / 3.0, 6.0);
+    }
+
     void main() {
-      // light from above: same blue, a touch lighter at the top, deeper at the bottom
-      float v = mix(0.78, 1.14, smoothstep(0.0, 1.0, vUv.y));
-      gl_FragColor = vec4(uTop * v, 1.0);
+      vec2 p = vec2(vUv.x * uRes.x / uRes.y, vUv.y);
+      // value falls off from the top, deeper at the bottom
+      float v = mix(0.66, 1.08, smoothstep(0.0, 1.0, vUv.y));
+      // a pool of light hitting the water from the upper left
+      vec2 sunPos = vec2(0.22 * uRes.x / uRes.y, 1.08);
+      float pool = exp(-dot(p - sunPos, p - sunPos) / 0.42);
+      // a long diagonal beam through it
+      vec2 dir = normalize(vec2(1.0, -0.62));
+      vec2 rel = p - sunPos;
+      float along = dot(rel, dir);
+      float beam = exp(-pow(rel.x * dir.y - rel.y * dir.x, 2.0) / 0.05) * smoothstep(1.6, 0.0, along) * step(0.0, along);
+      vec3 col = uTop * v;
+      col += vec3(0.62, 0.72, 0.86) * (pool * 0.16 + beam * 0.05);
+      col += vec3(0.8, 0.88, 1.0) * caustic(p * 11.0, uTime) * (0.015 + pool * 0.05);
+      gl_FragColor = vec4(col, 1.0);
       #include <colorspace_fragment>
     }
   `,
@@ -121,18 +145,21 @@ function shadowTexture() {
 }
 const shadowMap = shadowTexture();
 
-scene.add(new THREE.HemisphereLight(0xfff4e6, 0x1c2632, 1.7));
-const sun = new THREE.DirectionalLight(0xffffff, 1.6);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.22;
+scene.add(new THREE.HemisphereLight(0xfff8f0, 0x8a96a8, 1.6));
+const sun = new THREE.DirectionalLight(0xfff4e8, 2.6);
 sun.position.set(-0.4, -0.6, 1); // upper left of the screen, above the water
 scene.add(sun);
 
 let model = null; // { scene, clip, len }
 
 class Koi {
-  constructor({ length, speed, follower, pattern }) {
+  constructor({ length, speed, pattern }) {
     this.length = length;
     this.speed = speed;
-    this.follower = follower;
+    this.dart = 0;
     this.angle = Math.random() * Math.PI * 2;
     this.turn = 0;
     const spot = freeSpot(length);
@@ -145,7 +172,9 @@ class Koi {
       o.frustumCulled = false;
       o.material = o.material.clone();
       o.material.side = THREE.DoubleSide; // the page camera is mirrored on y
-      if (o.material.name === 'KoiSkin') o.material.map = skin(pattern);
+      const m = o.material;
+      if (m.name === 'KoiSkin') { m.map = skin(pattern); m.roughness = 0.42; }
+      if (m.name === 'Koi_Fin') { m.color.set(0xf4f2ee); m.opacity = 0.72; m.roughness = 0.25; }
     });
 
     // blender top view -> screen: back faces the viewer, head along +y
@@ -175,43 +204,61 @@ class Koi {
     this.mixer.stopAllAction();
   }
 
-  steer(dt, target) {
+  // points along the body, head first
+  points() {
+    const c = Math.cos(this.angle), n = Math.sin(this.angle), h = this.length * 0.4;
+    return [[this.x + c * h, this.y + n * h], [this.x, this.y], [this.x - c * h, this.y - n * h]];
+  }
+
+  hit(px, py) {
+    const dx = px - this.x, dy = py - this.y;
+    const c = Math.cos(this.angle), n = Math.sin(this.angle);
+    return Math.abs(dx * c + dy * n) < this.length * 0.5 && Math.abs(-dx * n + dy * c) < this.length * 0.14;
+  }
+
+  startle(px, py) {
+    // swim off away from the tap, a little to one side
+    this.fleeAngle = Math.atan2(this.y - py, this.x - px) + (Math.random() - 0.5) * 1.2;
+    this.dart = 1;
+    this.goal = null;
+  }
+
+  steer(dt) {
     let want;
-    if (this.follower && target) {
-      want = Math.atan2(target.y - this.y, target.x - this.x);
+    if (this.dart > 0.25) {
+      want = this.fleeAngle;
     } else {
       // wander towards a spot of its own, pick a new one when close
       if (!this.goal || Math.hypot(this.goal.x - this.x, this.goal.y - this.y) < this.length * 0.5) {
-        this.goal = freeSpot(this.length);
+        this.goal = freeSpot(this.length, this);
       }
       this.turn += (Math.random() - 0.5) * 1.5 * dt;
       this.turn *= 0.97;
       let gx = this.goal.x - this.x, gy = this.goal.y - this.y;
       const gl = Math.hypot(gx, gy) || 1;
       gx /= gl; gy /= gl;
-      // swim away from fish that get too close
+      // keep clear of the other fish, body to body
+      const [head] = this.points();
       for (const o of fish) {
         if (o === this) continue;
-        const dx = this.x - o.x, dy = this.y - o.y;
-        const d = Math.hypot(dx, dy) || 1;
-        const reach = (this.length + o.length) * 0.5;
-        if (d < reach) { gx += (dx / d) * (reach - d) / reach * 2; gy += (dy / d) * (reach - d) / reach * 2; }
+        const reach = (this.length + o.length) * 0.32;
+        for (const q of o.points()) {
+          const dx = head[0] - q[0], dy = head[1] - q[1];
+          const d = Math.hypot(dx, dy) || 1;
+          if (d < reach) { const k = ((reach - d) / reach) * 3; gx += (dx / d) * k; gy += (dy / d) * k; }
+        }
       }
       want = Math.atan2(gy, gx) + this.turn;
     }
     const diff = Math.atan2(Math.sin(want - this.angle), Math.cos(want - this.angle));
-    const maxTurn = (this.follower ? 2.4 : 1.2) * dt;
+    const maxTurn = (1.3 + this.dart * 4) * dt;
     this.angle += Math.max(-maxTurn, Math.min(maxTurn, diff));
   }
 
-  update(dt, target) {
-    // stop and idle when the cursor is right under the nose
-    let speed = this.speed;
-    if (this.follower && target) {
-      const d = Math.hypot(target.x - this.x, target.y - this.y);
-      speed *= Math.min(1, Math.max(0.15, (d - this.length * 0.3) / this.length));
-    }
-    this.steer(dt, target);
+  update(dt) {
+    this.dart = Math.max(0, this.dart - dt * 0.7);
+    const speed = this.speed * (1 + this.dart * 2.5);
+    this.steer(dt);
     this.x += Math.cos(this.angle) * speed * dt;
     this.y += Math.sin(this.angle) * speed * dt;
 
@@ -227,13 +274,16 @@ class Koi {
 
 let fish = [];
 
-function freeSpot(len) {
+function freeSpot(len, self) {
   const pad = len * 0.35;
   let best = null, bestGap = -1;
   for (let k = 0; k < 12; k++) {
     const p = { x: -pad + Math.random() * (W + 2 * pad), y: -pad + Math.random() * (H + 2 * pad) };
     let gap = Infinity;
-    for (const o of fish) gap = Math.min(gap, Math.hypot(p.x - o.x, p.y - o.y));
+    for (const o of fish) {
+      if (o === self) continue;
+      gap = Math.min(gap, Math.hypot(p.x - o.x, p.y - o.y), o.goal ? Math.hypot(p.x - o.goal.x, p.y - o.goal.y) : Infinity);
+    }
     if (gap > bestGap) { best = p; bestGap = gap; }
   }
   return best;
@@ -243,14 +293,13 @@ function makeFish() {
   if (!model) return;
   fish.forEach((f) => f.remove());
   const small = isSmall();
-  const count = small ? 3 : 5;
+  const count = small ? 3 : 4;
   const base = W * (small ? 0.9 : 0.47); // ~900px on a 1920 screen
   fish = [];
   for (let i = 0; i < count; i++) {
     fish.push(new Koi({
       length: base * (0.8 + Math.random() * 0.4),
-      speed: base * (i === 0 ? 0.25 : 0.08 + Math.random() * 0.06),
-      follower: i === 0,
+      speed: base * (0.08 + Math.random() * 0.06),
       pattern: PATTERNS[i % PATTERNS.length],
     }));
   }
@@ -264,15 +313,13 @@ new GLTFLoader().load('assets/koi/koi.glb', (gltf) => {
     len: size.z,
   };
   makeFish();
-  if (reduceMotion) { for (const f of fish) f.update(0.016, null); renderer.render(scene, camera); }
+  if (reduceMotion) { for (const f of fish) f.update(0.016); renderer.render(scene, camera); }
 });
 
 // ---------- input ----------
-let pointer = null;
 let lastRipple = { x: -999, y: -999, t: 0 };
 
 addEventListener('pointermove', (e) => {
-  pointer = { x: e.clientX, y: e.clientY };
   const now = clock.elapsedTime;
   if (Math.hypot(e.clientX - lastRipple.x, e.clientY - lastRipple.y) > 70 && now - lastRipple.t > 0.12) {
     addRipple(e.clientX, e.clientY, 0.45);
@@ -281,11 +328,9 @@ addEventListener('pointermove', (e) => {
 }, { passive: true });
 
 addEventListener('pointerdown', (e) => {
-  pointer = { x: e.clientX, y: e.clientY };
   addRipple(e.clientX, e.clientY, 1.0);
+  for (const f of fish) if (f.hit(e.clientX, e.clientY)) f.startle(e.clientX, e.clientY);
 }, { passive: true });
-
-document.addEventListener('mouseout', (e) => { if (!e.relatedTarget) pointer = null; });
 
 // ---------- sizing + loop ----------
 function resize() {
@@ -306,12 +351,12 @@ function tick() {
   const t = clock.elapsedTime;
   bgMat.uniforms.uTime.value = t;
   rippleMat.uniforms.uTime.value = t;
-  for (const f of fish) f.update(dt, pointer);
+  for (const f of fish) f.update(dt);
   renderer.render(scene, camera);
 }
 
 if (reduceMotion) {
-  for (const f of fish) f.update(0.016, null);
+  for (const f of fish) f.update(0.016);
   renderer.render(scene, camera);
   addEventListener('resize', () => renderer.render(scene, camera));
 } else {
