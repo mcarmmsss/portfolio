@@ -121,7 +121,7 @@ const texLoader = new THREE.TextureLoader();
 const skins = {};
 function skin(name) {
   if (!skins[name]) {
-    const t = texLoader.load(`assets/koi/${name}.jpg`);
+    const t = texLoader.load(`assets/koi/${name}.jpg?v=2`);
     t.flipY = false; // gltf uv convention
     t.colorSpace = THREE.SRGBColorSpace;
     t.anisotropy = 4;
