@@ -1,0 +1,53 @@
+{
+  "intro": "[A short note about the 3D works: what they are and the software used.]",
+  "items": [
+    {
+      "title": "3D work 1",
+      "type": "3D Render",
+      "year": "",
+      "software": "",
+      "image": "",
+      "description": "[3D work 1 description]"
+    },
+    {
+      "title": "3D work 2",
+      "type": "3D Render",
+      "year": "",
+      "software": "",
+      "image": "",
+      "description": "[3D work 2 description]"
+    },
+    {
+      "title": "3D work 3",
+      "type": "3D Render",
+      "year": "",
+      "software": "",
+      "image": "",
+      "description": "[3D work 3 description]"
+    },
+    {
+      "title": "3D work 4",
+      "type": "3D Render",
+      "year": "",
+      "software": "",
+      "image": "",
+      "description": "[3D work 4 description]"
+    },
+    {
+      "title": "3D work 5",
+      "type": "3D Render",
+      "year": "",
+      "software": "",
+      "image": "",
+      "description": "[3D work 5 description]"
+    },
+    {
+      "title": "3D work 6",
+      "type": "3D Render",
+      "year": "",
+      "software": "",
+      "image": "",
+      "description": "[3D work 6 description]"
+    }
+  ]
+}

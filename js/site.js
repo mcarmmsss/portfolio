@@ -6,7 +6,7 @@
 
   // header: back + menu icons appear after leaving the cover
   // (inner pages keep them on all the time)
-  if (!body.classList.contains('light')) {
+  if (!body.classList.contains('light') && !body.classList.contains('inner')) {
     var onScroll = function () {
       header.classList.toggle('scrolled', window.scrollY > window.innerHeight * 0.6);
     };
