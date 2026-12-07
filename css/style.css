@@ -135,14 +135,14 @@ a:focus-visible, button:focus-visible { outline: 1px solid var(--flame); outline
   user-select: none;
 }
 .cover-title {
-  left: calc(444 * var(--u));
+  left: calc(50% - 515.9 * var(--u));
   top: calc(454 * var(--u));
   width: calc(1031.8 * var(--u));
   pointer-events: auto;
 }
 .cover-title svg { display: block; width: 100%; height: auto; overflow: visible; }
 .cover-reflection {
-  left: calc(462 * var(--u));
+  left: calc(50% - 510 * var(--u));
   top: calc(701 * var(--u));
   width: calc(1020 * var(--u));
 }
@@ -249,7 +249,8 @@ a:focus-visible, button:focus-visible { outline: 1px solid var(--flame); outline
 .contact-links {
   position: absolute;
   top: calc(190 * var(--u));
-  left: calc(691 * var(--u));
+  left: 50%;
+  transform: translateX(-50%);
   display: flex;
   align-items: center;
   gap: calc(84 * var(--u));
@@ -490,7 +491,7 @@ body.light { background: var(--pebble); color: var(--blue-deep); }
 .strip-caption {
   position: absolute;
   top: calc(934 * var(--u));
-  left: calc(482 * var(--u));
+  left: calc(50% - 596.5 * var(--u));
   width: calc(1193 * var(--u));
   margin: 0;
   font-family: var(--font-body);
@@ -587,7 +588,7 @@ body.viewing { overflow: hidden; }
   .nav-hidden .nav-list { opacity: 0; }
 
   .cover-title { left: 14.85vw; width: 70.3vw; top: 36svh; }
-  .cover-reflection { left: 16.1vw; width: 69.5vw; top: calc(36svh + 16.8vw); }
+  .cover-reflection { left: 15.25vw; width: 69.5vw; top: calc(36svh + 16.8vw); }
   .scroll-hint {
     display: block;
     position: absolute;
