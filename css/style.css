@@ -140,6 +140,7 @@ a:focus-visible, button:focus-visible { outline: 1px solid var(--flame); outline
   width: calc(1031.8 * var(--u));
   pointer-events: auto;
 }
+.reflection-in-water .cover-reflection { visibility: hidden; } /* drawn on the water instead */
 .cover-title svg { display: block; width: 100%; height: auto; overflow: visible; }
 .cover-reflection {
   left: calc(50% - 510 * var(--u));

@@ -83,20 +83,8 @@ const MAX_RIPPLES = 14;
 const ripples = Array.from({ length: MAX_RIPPLES }, () => new THREE.Vector4(0, 0, -100, 0));
 let rippleIdx = 0;
 
-const rippleMat = new THREE.ShaderMaterial({
-  uniforms: { uTime: shared.uTime, uRes: shared.uRes, uR: { value: ripples } },
-  vertexShader: `
-    varying vec2 vP;
-    void main() {
-      vec4 wp = modelMatrix * vec4(position, 1.0);
-      vP = wp.xy;
-      gl_Position = projectionMatrix * viewMatrix * wp;
-    }
-  `,
-  fragmentShader: `
-    uniform float uTime; uniform vec2 uRes; uniform vec4 uR[${MAX_RIPPLES}];
-    varying vec2 vP;
-
+// surface height: slow waves plus click ripples (shared with the reflection)
+const HEIGHT = `
     float waves(vec2 p) {
       float t = uTime;
       float h = 0.0;
@@ -122,7 +110,22 @@ const rippleMat = new THREE.ShaderMaterial({
     }
 
     float height(vec2 p) { return waves(p) + rings(p); }
+`;
 
+const rippleMat = new THREE.ShaderMaterial({
+  uniforms: { uTime: shared.uTime, uRes: shared.uRes, uR: { value: ripples } },
+  vertexShader: `
+    varying vec2 vP;
+    void main() {
+      vec4 wp = modelMatrix * vec4(position, 1.0);
+      vP = wp.xy;
+      gl_Position = projectionMatrix * viewMatrix * wp;
+    }
+  `,
+  fragmentShader: `
+    uniform float uTime; uniform vec2 uRes; uniform vec4 uR[${MAX_RIPPLES}];
+    varying vec2 vP;
+    ${HEIGHT}
     void main() {
       float e = 3.0;
       float h0 = height(vP);
@@ -158,6 +161,74 @@ scene.add(rippleMesh);
 function addRipple(x, y, strength) {
   ripples[rippleIdx].set(x, y, clock.elapsedTime, strength);
   rippleIdx = (rippleIdx + 1) % MAX_RIPPLES;
+}
+
+// ---------- reflection of the title, on the water ----------
+// the figma artwork is drawn into the pond so the waves and ripples bend it
+const reflEl = document.querySelector('.cover-reflection');
+let reflMesh = null;
+if (reflEl) {
+  const PAD = 40;
+  const reflMat = new THREE.ShaderMaterial({
+    uniforms: {
+      uTime: shared.uTime, uR: { value: ripples },
+      uMap: { value: null }, uBox: { value: new THREE.Vector4(0, 0, 1, 1) },
+    },
+    vertexShader: rippleMat.vertexShader,
+    fragmentShader: `
+      uniform float uTime; uniform vec4 uR[${MAX_RIPPLES}];
+      uniform sampler2D uMap; uniform vec4 uBox;
+      varying vec2 vP;
+      ${HEIGHT}
+      void main() {
+        float e = 3.0;
+        float h0 = height(vP);
+        vec2 g = vec2(height(vP + vec2(e, 0.0)) - h0, height(vP + vec2(0.0, e)) - h0) / e;
+        // reflections smear sideways in rolling bands
+        vec2 off = clamp(g * vec2(22.0, 34.0), -26.0, 26.0);
+        off.x += sin(vP.y * 0.32 + uTime * 1.6) * 1.6 + sin(vP.y * 0.11 - uTime * 0.9) * 2.2;
+        vec2 uv = (vP + off - uBox.xy) / uBox.zw;
+        if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) discard;
+        vec4 c = texture2D(uMap, vec2(uv.x, 1.0 - uv.y));
+        // fainter where the surface is broken up
+        c.a *= 1.0 - clamp(length(g) * 0.35, 0.0, 0.45);
+        gl_FragColor = c;
+        #include <colorspace_fragment>
+      }
+    `,
+    transparent: true,
+    depthWrite: false,
+    depthTest: false,
+    side: THREE.DoubleSide,
+  });
+  const img = new Image();
+  img.onload = () => {
+    const c = document.createElement('canvas');
+    c.width = 2040; c.height = 170;
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = 4;
+    reflMat.uniforms.uMap.value = tex;
+    reflMesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), reflMat);
+    reflMesh.frustumCulled = false;
+    reflMesh.renderOrder = 5;
+    reflMesh.userData.pad = PAD;
+    scene.add(reflMesh);
+    placeReflection();
+    document.documentElement.classList.add('reflection-in-water');
+  };
+  img.src = reflEl.getAttribute('src');
+}
+
+function placeReflection() {
+  if (!reflMesh) return;
+  const b = reflEl.getBoundingClientRect();
+  const pad = reflMesh.userData.pad;
+  reflMesh.visible = b.bottom > -pad && b.top < H + pad && b.width > 0;
+  reflMesh.scale.set(b.width + pad * 2, b.height + pad * 2, 1);
+  reflMesh.position.set(b.left + b.width / 2, b.top + b.height / 2, 0);
+  reflMesh.material.uniforms.uBox.value.set(b.left, b.top, b.width, b.height);
 }
 
 // caustic light on the fish too (screen space, so it lines up with the floor)
@@ -440,6 +511,7 @@ function tick() {
   const dt = Math.min(clock.getDelta(), 0.05);
   const t = clock.elapsedTime;
   shared.uTime.value = t;
+  placeReflection();
   for (const f of fish) f.update(dt);
   separate(dt);
   for (const f of fish) f.place();
@@ -449,7 +521,9 @@ function tick() {
 if (reduceMotion) {
   for (const f of fish) { f.update(0.016); f.place(); }
   renderer.render(scene, camera);
-  addEventListener('resize', () => renderer.render(scene, camera));
+  const still = () => { placeReflection(); renderer.render(scene, camera); };
+  addEventListener('resize', still);
+  addEventListener('scroll', still, { passive: true });
 } else {
   renderer.setAnimationLoop(tick);
 }
