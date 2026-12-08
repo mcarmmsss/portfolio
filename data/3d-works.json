@@ -44,6 +44,22 @@
       "description": "Two interiors for Casa Boix, a heritage house in Quiapo, Manila. One is a navy and gold Art Deco lounge with a lit bar counter, arched wall panels and fan-shaped sconces, kept low and warm. The other is a Victorian-style room with textured walls, a carved wood cabinet, a scalloped settee and an oval mirror."
     },
     {
+      "title": "Foyer",
+      "type": "Commission · Interior Render",
+      "year": "2022",
+      "software": "SketchUp",
+      "image": "assets/works/foyer-34.jpg",
+      "images": [
+        "assets/works/foyer-34.jpg",
+        "assets/works/foyer-30.jpg",
+        "assets/works/foyer-23.jpg",
+        "assets/works/foyer-25.jpg",
+        "assets/works/foyer-28.jpg",
+        "assets/works/foyer-20.jpg"
+      ],
+      "description": "A two-storey foyer I modelled and rendered in SketchUp for a commission. It has arched niches with statues, a balustrade running around the upper floor and a chandelier hanging in the middle."
+    },
+    {
       "title": "Ribbon Corridor",
       "type": "Interior Render",
       "year": "2025",
