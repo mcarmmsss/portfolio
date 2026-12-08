@@ -20,7 +20,7 @@ const scene = new THREE.Scene();
 // overlay camera: 1 unit = 1 css pixel, y goes down like the page
 const camera = new THREE.OrthographicCamera(0, 1, 0, 1, -2000, 2000);
 // the pond is seen from slightly in front, tilted back from straight down
-const TILT = THREE.MathUtils.degToRad(14);
+const TILT = THREE.MathUtils.degToRad(35);
 const view = new THREE.PerspectiveCamera(32, 1, 0.1, 400);
 const FISH_Y = -0.9, FLOOR_Y = -1.6;
 renderer.autoClear = false;
