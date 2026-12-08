@@ -12,9 +12,18 @@ const phone = matchMedia('(max-width: 900px)').matches;
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: !phone, alpha: false, powerPreference: phone ? 'low-power' : 'default' });
 renderer.setPixelRatio(phone ? Math.min(devicePixelRatio, 1.25) : Math.min(devicePixelRatio, 2));
 
+// three layers: the pond floor colour, the 3d pond (fish + water surface),
+// and an overlay for the title's reflection
+const back = new THREE.Scene();
+const world = new THREE.Scene();
 const scene = new THREE.Scene();
-// screen-space camera: 1 unit = 1 css pixel, y goes down like the page
+// overlay camera: 1 unit = 1 css pixel, y goes down like the page
 const camera = new THREE.OrthographicCamera(0, 1, 0, 1, -2000, 2000);
+// the pond is seen from slightly in front, tilted back from straight down
+const TILT = THREE.MathUtils.degToRad(14);
+const view = new THREE.PerspectiveCamera(32, 1, 0.1, 400);
+const FISH_Y = -0.9, FLOOR_Y = -1.6;
+renderer.autoClear = false;
 
 let W = 0, H = 0;
 const clock = new THREE.Clock();
@@ -73,7 +82,7 @@ const bgMat = new THREE.ShaderMaterial({
 const bg = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), bgMat);
 bg.frustumCulled = false;
 bg.renderOrder = 0;
-scene.add(bg);
+back.add(bg);
 
 // ---------- water surface (on top of the fish) ----------
 // a gently moving height field plus click ripples; its slopes catch the sun,
@@ -156,11 +165,76 @@ const rippleMat = new THREE.ShaderMaterial({
 });
 const rippleMesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), rippleMat);
 rippleMesh.renderOrder = 10;
-scene.add(rippleMesh);
 
 function addRipple(x, y, strength) {
   ripples[rippleIdx].set(x, y, clock.elapsedTime, strength);
+  const w = toWorld(x, y, 0);
+  if (w) waveRipples[rippleIdx].set(w.x, w.z, clock.elapsedTime, strength);
   rippleIdx = (rippleIdx + 1) % MAX_RIPPLES;
+}
+
+// ---------- the water surface, as a real 3d sheet ----------
+// a fine grid of triangles; each point is lifted by slow waves plus click
+// ripples on the graphics card, and lit as one smooth surface
+const waveRipples = Array.from({ length: MAX_RIPPLES }, () => new THREE.Vector4(0, 0, -100, 0));
+const waterU = { uTime: shared.uTime, uR: { value: waveRipples } };
+const waterMat = new THREE.MeshStandardMaterial({
+  color: '#2C3B4E', roughness: 0.14, metalness: 0.05, transparent: true, opacity: 0.4, depthWrite: false,
+});
+waterMat.onBeforeCompile = (sh) => {
+  Object.assign(sh.uniforms, waterU);
+  sh.vertexShader = sh.vertexShader
+    .replace('#include <common>', `#include <common>
+      uniform float uTime; uniform vec4 uR[${MAX_RIPPLES}];
+      float height(vec2 p) {
+        float t = uTime, h = 0.0;
+        h += sin(dot(p, vec2(0.55, 0.21)) + t * 0.7) * 0.35;
+        h += sin(dot(p, vec2(-0.38, 0.64)) + t * 0.55) * 0.3;
+        h += sin(dot(p, vec2(1.02, -0.51)) + t * 1.1) * 0.12;
+        for (int i = 0; i < ${MAX_RIPPLES}; i++) {
+          vec4 r = uR[i];
+          float age = t - r.z;
+          if (age < 0.0 || age > 4.0) continue;
+          float rad = age * 3.2;
+          float x = distance(p, r.xy) - rad;
+          h += exp(-x * x / 0.9) * sin(x * 3.6) * r.w * exp(-age * 0.9) / (1.0 + rad * 0.15) * 1.6;
+        }
+        return h * 0.45;
+      }`)
+    .replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>
+      {
+        vec2 q = (modelMatrix * vec4(position, 1.0)).xz;
+        float e = 0.08, h0 = height(q);
+        float dx = (height(q + vec2(e, 0.0)) - h0) / e;
+        float dz = (height(q + vec2(0.0, e)) - h0) / e;
+        objectNormal = normalize(vec3(-dx, dz, 1.0));
+      }`)
+    .replace('#include <begin_vertex>', `#include <begin_vertex>
+      transformed.z += height((modelMatrix * vec4(position, 1.0)).xz);`);
+};
+let waterMesh = null;
+function buildWater() {
+  if (waterMesh) { world.remove(waterMesh); waterMesh.geometry.dispose(); }
+  // cover everything the camera sees, with room for the waves at the edges
+  const a = toWorld(0, 0, 0), b = toWorld(W, H, 0), c = toWorld(0, H, 0), d = toWorld(W, 0, 0);
+  const xs = [a.x, b.x, c.x, d.x], zs = [a.z, b.z, c.z, d.z];
+  const w = Math.max(...xs) - Math.min(...xs) + 4, h = Math.max(...zs) - Math.min(...zs) + 4;
+  const n = phone ? 80 : 150;
+  waterMesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h, n, Math.round(n * h / w)), waterMat);
+  waterMesh.rotation.x = -Math.PI / 2;
+  waterMesh.position.set((Math.max(...xs) + Math.min(...xs)) / 2, 0, (Math.max(...zs) + Math.min(...zs)) / 2);
+  waterMesh.frustumCulled = false;
+  waterMesh.renderOrder = 5;
+  world.add(waterMesh);
+}
+
+// screen point -> point in the pond at height y
+const _ray = new THREE.Raycaster(), _ndc = new THREE.Vector2(), _plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+function toWorld(px, py, y) {
+  _ndc.set(px / W * 2 - 1, -(py / H) * 2 + 1);
+  _ray.setFromCamera(_ndc, view);
+  _plane.constant = -y;
+  return _ray.ray.intersectPlane(_plane, new THREE.Vector3());
 }
 
 // ---------- reflection of the title, on the water ----------
@@ -276,12 +350,12 @@ function shadowTexture() {
 const shadowMap = shadowTexture();
 
 const pmrem = new THREE.PMREMGenerator(renderer);
-scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-scene.environmentIntensity = 0.22;
-scene.add(new THREE.HemisphereLight(0xfff8f0, 0x8a96a8, 1.6));
+world.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+world.environmentIntensity = 0.3;
+world.add(new THREE.HemisphereLight(0xfff8f0, 0x8a96a8, 1.6));
 const sun = new THREE.DirectionalLight(0xfff4e8, 2.6);
-sun.position.set(-0.4, -0.6, 1); // upper left of the screen, above the water
-scene.add(sun);
+sun.position.set(-6, 10, -6); // upper left of the screen, above the water
+world.add(sun);
 
 let model = null; // { scene, clip, len }
 
@@ -308,13 +382,8 @@ class Koi {
       if (m.name === 'Koi_Fin') { m.color.set(0xf4f2ee); m.opacity = 0.72; m.roughness = 0.25; }
     });
 
-    // blender top view -> screen: back faces the viewer, head along +y
-    const tilt = new THREE.Group();
-    tilt.rotation.x = Math.PI / 2;
-    tilt.scale.setScalar(length / model.len);
-    tilt.add(body);
     this.root = new THREE.Group();
-    this.root.add(tilt);
+    this.root.add(body);
     this.root.renderOrder = 3;
 
     this.mixer = new THREE.AnimationMixer(body);
@@ -323,15 +392,14 @@ class Koi {
     swim.play();
 
     this.shadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({
-      map: shadowMap, color: 0x0a1018, transparent: true, opacity: 0.45, depthWrite: false, depthTest: false }));
-    this.shadow.scale.set(length * 1.05, length * 0.4, 1);
+      map: shadowMap, color: 0x0a1018, transparent: true, opacity: 0.4, depthWrite: false }));
     this.shadow.renderOrder = 2;
 
-    scene.add(this.shadow, this.root);
+    world.add(this.shadow, this.root);
   }
 
   remove() {
-    scene.remove(this.shadow, this.root);
+    world.remove(this.shadow, this.root);
     this.mixer.stopAllAction();
   }
 
@@ -411,15 +479,25 @@ class Koi {
     this.mixer.update(dt);
   }
 
+  // the swimming is worked out in screen pixels; here it is placed in the pond
   place() {
-    this.root.position.set(this.x, this.y, 0);
-    this.root.rotation.z = this.angle - Math.PI / 2;
-    this.shadow.position.set(this.x + this.length * 0.08, this.y + this.length * 0.12, -1);
-    this.shadow.rotation.z = this.angle;
+    const p = toWorld(this.x, this.y, FISH_Y);
+    const q = toWorld(this.x + Math.cos(this.angle) * 10, this.y + Math.sin(this.angle) * 10, FISH_Y);
+    if (!p || !q) return;
+    const a = Math.atan2(q.z - p.z, q.x - p.x);
+    const len = this.length * pxToWorld;
+    this.root.position.copy(p);
+    this.root.rotation.y = -a - Math.PI / 2;
+    this.root.scale.setScalar(len / model.len);
+    const s = toWorld(this.x + this.length * 0.08, this.y + this.length * 0.12, FLOOR_Y);
+    if (s) this.shadow.position.copy(s);
+    this.shadow.rotation.set(-Math.PI / 2, 0, -a);
+    this.shadow.scale.set(len * 1.05, len * 0.4, 1);
   }
 }
 
 let fish = [];
+let pxToWorld = 0.01;
 
 // bodies never pass through each other: push apart any spine points that get too close
 function separate(dt) {
@@ -492,7 +570,7 @@ new GLTFLoader().load('assets/koi/koi.glb', (gltf) => {
     len: size.z,
   };
   makeFish();
-  if (reduceMotion) { for (const f of fish) { f.update(0.016); f.place(); } renderer.render(scene, camera); }
+  if (reduceMotion) { for (const f of fish) { f.update(0.016); f.place(); } draw(); }
 });
 
 // ---------- input ----------
@@ -503,11 +581,29 @@ addEventListener('pointerdown', (e) => {
 }, { passive: true });
 
 // ---------- sizing + loop ----------
+function draw() {
+  renderer.clear();
+  renderer.render(back, camera);
+  renderer.render(world, view);
+  renderer.render(scene, camera);
+}
+
 function resize() {
   const wasSmall = W && W < 760;
   W = innerWidth; H = innerHeight;
   renderer.setSize(W, H, false);
   camera.right = W; camera.bottom = H; camera.updateProjectionMatrix();
+  // about 20 units across the longer side of the screen
+  const unit = Math.max(W, H) / 20;
+  const dist = (H / unit / 2) / Math.tan(THREE.MathUtils.degToRad(view.fov / 2));
+  view.aspect = W / H;
+  view.position.set(0, Math.cos(TILT) * dist, Math.sin(TILT) * dist);
+  view.lookAt(0, 0, 0);
+  view.updateProjectionMatrix();
+  view.updateMatrixWorld();
+  const c0 = toWorld(W / 2, H / 2, FISH_Y), c1 = toWorld(W / 2 + 100, H / 2, FISH_Y);
+  pxToWorld = c0.distanceTo(c1) / 100;
+  buildWater();
   shared.uRes.value.set(W, H);
   shared.uBufH.value = renderer.getDrawingBufferSize(new THREE.Vector2()).y;
   rippleMesh.scale.set(W, H, 1);
@@ -525,13 +621,13 @@ function tick() {
   for (const f of fish) f.update(dt);
   separate(dt);
   for (const f of fish) f.place();
-  renderer.render(scene, camera);
+  draw();
 }
 
 if (reduceMotion) {
   for (const f of fish) { f.update(0.016); f.place(); }
-  renderer.render(scene, camera);
-  const still = () => { placeReflection(); renderer.render(scene, camera); };
+  draw();
+  const still = () => { placeReflection(); draw(); };
   addEventListener('resize', still);
   addEventListener('scroll', still, { passive: true });
 } else {
