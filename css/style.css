@@ -235,6 +235,7 @@ a:focus-visible, button:focus-visible { outline: 1px solid var(--flame); outline
   width: calc(545 * var(--u));
   height: calc(751 * var(--u));
 }
+img.about-photo { object-fit: cover; object-position: 42% 55%; }
 .about h2 {
   position: absolute;
   left: calc(688 * var(--u));
