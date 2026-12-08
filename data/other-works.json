@@ -1,76 +1,20 @@
 {
   "items": [
     {
-      "title": "Other work 1",
-      "type": "[text]",
-      "year": "",
-      "software": "",
-      "image": "",
-      "description": "[text]"
+      "title": "Crimson Lacrimosa",
+      "type": "Webtoon",
+      "year": "2025",
+      "software": "Clip Studio Paint",
+      "image": "assets/works/crimson-lacrimosa.jpg",
+      "description": "Cover art for my webtoon, Crimson Lacrimosa. Some of the chapter backgrounds are scenes I built and rendered in Blender."
     },
     {
-      "title": "Other work 2",
-      "type": "[text]",
-      "year": "",
+      "title": "Student Portfolio",
+      "type": "Freehand Drawing",
+      "year": "2024",
       "software": "",
-      "image": "",
-      "description": "[text]"
-    },
-    {
-      "title": "Other work 3",
-      "type": "[text]",
-      "year": "",
-      "software": "",
-      "image": "",
-      "description": "[text]"
-    },
-    {
-      "title": "Other work 4",
-      "type": "[text]",
-      "year": "",
-      "software": "",
-      "image": "",
-      "description": "[text]"
-    },
-    {
-      "title": "Other work 5",
-      "type": "[text]",
-      "year": "",
-      "software": "",
-      "image": "",
-      "description": "[text]"
-    },
-    {
-      "title": "Other work 6",
-      "type": "[text]",
-      "year": "",
-      "software": "",
-      "image": "",
-      "description": "[text]"
-    },
-    {
-      "title": "Other work 7",
-      "type": "[text]",
-      "year": "",
-      "software": "",
-      "image": "",
-      "description": "[text]"
-    },
-    {
-      "title": "Other work 8",
-      "type": "[text]",
-      "year": "",
-      "software": "",
-      "image": "",
-      "description": "[text]"
-    },
-    {
-      "title": "Other work 9",
-      "type": "[text]",
-      "year": "",
-      "software": "",
-      "image": "",
-      "description": "[text]"
+      "image": "assets/works/student-portfolio.jpg",
+      "description": "A page from my first-year portfolio of freehand drawing exercises, covering 3-D shapes, pencil rendering and one-point perspective. ID 11."
     }
   ]
 }

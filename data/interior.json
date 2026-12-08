@@ -1,76 +1,44 @@
 {
   "items": [
     {
-      "title": "Interior work 1",
-      "type": "Interior Design",
-      "year": "",
+      "title": "Coella: A Shopfront Window Display",
+      "type": "Shopfront Design",
+      "year": "2026",
       "software": "",
-      "image": "",
-      "description": "[text]"
+      "image": "assets/works/coella.jpg",
+      "description": "A shopfront window for Coella, a brand that makes modern Filipino outdoor furniture from wound rope and woven straps. The goal was to turn their Manila FAME booth into a mall shopfront while keeping the look that already works for the brand, so the furniture stays the focus. Fixtures that stay, like the terrazzo platform and brass letters, are chosen to last. Parts that change, like the kawayan slat dividers, can be rearranged for each new collection. ID 133A Materials for Interior Design, Plate 2."
     },
     {
-      "title": "Interior work 2",
-      "type": "Interior Design",
-      "year": "",
+      "title": "Under the Salakot Roof",
+      "type": "Programming and Design",
+      "year": "2026",
       "software": "",
-      "image": "",
-      "description": "[text]"
+      "image": "assets/works/salakot-roof.jpg",
+      "description": "A narrow-lot house in Quezon City for an extended family of five. Narrow lots block cross-breezes and trap heat, so the house borrows the form of the salakot to pull air through and up, working with wind and stack ventilation instead of relying on air conditioning. The board covers the problem statement, space matrix, bubble and parti diagrams, and photos of the sketch model. Arch 20."
     },
     {
-      "title": "Interior work 3",
-      "type": "Interior Design",
-      "year": "",
+      "title": "Casa Consulado: Adaptive Reuse",
+      "type": "Moodboard",
+      "year": "2025",
       "software": "",
-      "image": "",
-      "description": "[text]"
+      "image": "assets/works/casa-consulado.jpg",
+      "description": "An adaptive reuse idea for Casa Consulado, a 1926 bahay na bato in Quiapo, Manila. I imagined it as a heritage café by day, serving Filipino-Spanish food on the ground floor, and a hidden speakeasy by night on the second floor. The moodboards set a warm heritage look for the café and a darker, Art Deco mood for the speakeasy. ID 24, Exercise 1."
     },
     {
-      "title": "Interior work 4",
-      "type": "Interior Design",
-      "year": "",
+      "title": "North Harbor",
+      "type": "Form and Shadow Study",
+      "year": "2024",
       "software": "",
-      "image": "",
-      "description": "[text]"
+      "image": "assets/works/north-harbor.jpg",
+      "description": "A model study photographed outdoors to see how its form casts shadows at 10:00 AM and 2:00 PM. Arch 10."
     },
     {
-      "title": "Interior work 5",
-      "type": "Interior Design",
-      "year": "",
+      "title": "Contemporary Ceramic Plate",
+      "type": "Decorative Design",
+      "year": "2026",
       "software": "",
-      "image": "",
-      "description": "[text]"
-    },
-    {
-      "title": "Interior work 6",
-      "type": "Interior Design",
-      "year": "",
-      "software": "",
-      "image": "",
-      "description": "[text]"
-    },
-    {
-      "title": "Interior work 7",
-      "type": "Interior Design",
-      "year": "",
-      "software": "",
-      "image": "",
-      "description": "[text]"
-    },
-    {
-      "title": "Interior work 8",
-      "type": "Interior Design",
-      "year": "",
-      "software": "",
-      "image": "",
-      "description": "[text]"
-    },
-    {
-      "title": "Interior work 9",
-      "type": "Interior Design",
-      "year": "",
-      "software": "",
-      "image": "",
-      "description": "[text]"
+      "image": "assets/works/ceramic-plate.jpg",
+      "description": "A plate inspired by Wedgwood Jasperware, with its matte blue ground and white raised relief. It takes the Neoclassical laurel and lyre motifs and updates them with an Art Deco sunburst and geometric banding. It's meant for the formal dining room of a high-end restaurant, both as tableware and as a wall display piece. ID 123 Visual and Applied Arts."
     }
   ]
 }

@@ -1,53 +1,61 @@
 {
-  "intro": "[text]",
+  "intro": "Interiors and furniture I modelled and rendered in Blender.",
   "items": [
     {
-      "title": "3D work 1",
-      "type": "3D Render",
-      "year": "",
-      "software": "",
-      "image": "",
-      "description": "[text]"
+      "title": "Korean Café",
+      "type": "Interior Render",
+      "year": "2026",
+      "software": "Blender",
+      "image": "assets/works/korean-cafe-1.jpg",
+      "description": "A Korean café with warm wood, lattice windows and screens, and a skylight over the dining area."
     },
     {
-      "title": "3D work 2",
-      "type": "3D Render",
-      "year": "",
-      "software": "",
-      "image": "",
-      "description": "[text]"
+      "title": "Korean Café: Tea Corner",
+      "type": "Interior Render",
+      "year": "2026",
+      "software": "Blender",
+      "image": "assets/works/korean-cafe-2.jpg",
+      "description": "A closer view of a table set for tea, framed by lattice screens and Korean folk paintings of lotus flowers and figures."
     },
     {
-      "title": "3D work 3",
-      "type": "3D Render",
-      "year": "",
-      "software": "",
-      "image": "",
-      "description": "[text]"
+      "title": "Korean Café: Display Shelves",
+      "type": "Interior Render",
+      "year": "2026",
+      "software": "Blender",
+      "image": "assets/works/korean-cafe-3.jpg",
+      "description": "Built-in wood shelves with hidden lighting, holding ceramics, small sculptures and framed art."
     },
     {
-      "title": "3D work 4",
-      "type": "3D Render",
-      "year": "",
-      "software": "",
-      "image": "",
-      "description": "[text]"
+      "title": "Café Table and Chairs",
+      "type": "Furniture Render",
+      "year": "2026",
+      "software": "Blender",
+      "image": "assets/works/cafe-furniture.jpg",
+      "description": "One of the furniture pieces I modelled for the Korean café, shown on its own: a dark wood table with two woven-seat chairs."
     },
     {
-      "title": "3D work 5",
-      "type": "3D Render",
-      "year": "",
-      "software": "",
-      "image": "",
-      "description": "[text]"
+      "title": "Art Deco Lounge",
+      "type": "Interior Render",
+      "year": "2026",
+      "software": "Blender",
+      "image": "assets/works/art-deco-lounge.jpg",
+      "description": "A navy and gold lounge with a lit bar counter, arched wall panels and fan-shaped sconces. The lighting is kept low and warm."
     },
     {
-      "title": "3D work 6",
-      "type": "3D Render",
-      "year": "",
-      "software": "",
-      "image": "",
-      "description": "[text]"
+      "title": "Victorian Room",
+      "type": "Interior Render",
+      "year": "2026",
+      "software": "Blender",
+      "image": "assets/works/victorian-room.jpg",
+      "description": "A Victorian-style room with textured walls, a carved wood cabinet, a scalloped settee and a framed portrait."
+    },
+    {
+      "title": "Ribbon Corridor",
+      "type": "Interior Render",
+      "year": "2025",
+      "software": "Blender",
+      "image": "assets/works/ribbon-corridor.jpg",
+      "description": "A corridor hung with yellow ribbon strips and string lights, with a wooden cart and display boards along the way."
     }
   ]
 }
