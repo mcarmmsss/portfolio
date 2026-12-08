@@ -1,5 +1,5 @@
 {
-  "intro": "[A short note about the 3D works: what they are and the software used.]",
+  "intro": "[text]",
   "items": [
     {
       "title": "3D work 1",
@@ -7,7 +7,7 @@
       "year": "",
       "software": "",
       "image": "",
-      "description": "[3D work 1 description]"
+      "description": "[text]"
     },
     {
       "title": "3D work 2",
@@ -15,7 +15,7 @@
       "year": "",
       "software": "",
       "image": "",
-      "description": "[3D work 2 description]"
+      "description": "[text]"
     },
     {
       "title": "3D work 3",
@@ -23,7 +23,7 @@
       "year": "",
       "software": "",
       "image": "",
-      "description": "[3D work 3 description]"
+      "description": "[text]"
     },
     {
       "title": "3D work 4",
@@ -31,7 +31,7 @@
       "year": "",
       "software": "",
       "image": "",
-      "description": "[3D work 4 description]"
+      "description": "[text]"
     },
     {
       "title": "3D work 5",
@@ -39,7 +39,7 @@
       "year": "",
       "software": "",
       "image": "",
-      "description": "[3D work 5 description]"
+      "description": "[text]"
     },
     {
       "title": "3D work 6",
@@ -47,7 +47,7 @@
       "year": "",
       "software": "",
       "image": "",
-      "description": "[3D work 6 description]"
+      "description": "[text]"
     }
   ]
 }

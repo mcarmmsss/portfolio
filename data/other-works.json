@@ -2,75 +2,75 @@
   "items": [
     {
       "title": "Other work 1",
-      "type": "[Type]",
+      "type": "[text]",
       "year": "",
       "software": "",
       "image": "",
-      "description": "[Other work 1 description]"
+      "description": "[text]"
     },
     {
       "title": "Other work 2",
-      "type": "[Type]",
+      "type": "[text]",
       "year": "",
       "software": "",
       "image": "",
-      "description": "[Other work 2 description]"
+      "description": "[text]"
     },
     {
       "title": "Other work 3",
-      "type": "[Type]",
+      "type": "[text]",
       "year": "",
       "software": "",
       "image": "",
-      "description": "[Other work 3 description]"
+      "description": "[text]"
     },
     {
       "title": "Other work 4",
-      "type": "[Type]",
+      "type": "[text]",
       "year": "",
       "software": "",
       "image": "",
-      "description": "[Other work 4 description]"
+      "description": "[text]"
     },
     {
       "title": "Other work 5",
-      "type": "[Type]",
+      "type": "[text]",
       "year": "",
       "software": "",
       "image": "",
-      "description": "[Other work 5 description]"
+      "description": "[text]"
     },
     {
       "title": "Other work 6",
-      "type": "[Type]",
+      "type": "[text]",
       "year": "",
       "software": "",
       "image": "",
-      "description": "[Other work 6 description]"
+      "description": "[text]"
     },
     {
       "title": "Other work 7",
-      "type": "[Type]",
+      "type": "[text]",
       "year": "",
       "software": "",
       "image": "",
-      "description": "[Other work 7 description]"
+      "description": "[text]"
     },
     {
       "title": "Other work 8",
-      "type": "[Type]",
+      "type": "[text]",
       "year": "",
       "software": "",
       "image": "",
-      "description": "[Other work 8 description]"
+      "description": "[text]"
     },
     {
       "title": "Other work 9",
-      "type": "[Type]",
+      "type": "[text]",
       "year": "",
       "software": "",
       "image": "",
-      "description": "[Other work 9 description]"
+      "description": "[text]"
     }
   ]
 }
