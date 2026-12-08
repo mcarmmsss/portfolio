@@ -246,12 +246,12 @@ function causticSkin(m) {
 }
 
 // ---------- koi ----------
-const PATTERNS = ['kohaku', 'sanke', 'showa', 'tancho', 'asagi', 'ogon', 'body'];
+const PATTERNS = ['kohaku', 'sanke', 'showa', 'tancho'];
 const texLoader = new THREE.TextureLoader();
 const skins = {};
 function skin(name) {
   if (!skins[name]) {
-    const t = texLoader.load(`assets/koi/${name}.jpg?v=2`);
+    const t = texLoader.load(`assets/koi/${name}.jpg?v=3`);
     t.flipY = false; // gltf uv convention
     t.colorSpace = THREE.SRGBColorSpace;
     t.anisotropy = 4;
@@ -475,6 +475,16 @@ function makeFish() {
 }
 
 new GLTFLoader().load('assets/koi/koi.glb', (gltf) => {
+  // the skins are painted head to tail along the whole body, so spread the
+  // body's texture coordinates evenly along its length to match
+  gltf.scene.traverse((o) => {
+    if (!o.isMesh || o.material.name !== 'KoiSkin') return;
+    const pos = o.geometry.attributes.position, uv = o.geometry.attributes.uv;
+    let lo = Infinity, hi = -Infinity;
+    for (let i = 0; i < pos.count; i++) { const a = -pos.getZ(i); lo = Math.min(lo, a); hi = Math.max(hi, a); }
+    for (let i = 0; i < uv.count; i++) uv.setY(i, 1 - (-pos.getZ(i) - lo) / (hi - lo));
+    uv.needsUpdate = true;
+  });
   const size = new THREE.Box3().setFromObject(gltf.scene).getSize(new THREE.Vector3());
   model = {
     scene: gltf.scene,
