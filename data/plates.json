@@ -8,7 +8,7 @@
     "software": "",
     "image": "assets/plates/plate-1.jpg",
     "tile": "assets/plates/plate-1-tile.jpg",
-    "description": "A Drop. The concept looks at the physics of a water drop to answer my client's three words: organized, spacious, functional. A drop pulls itself into a sphere, the most volume for the least surface, so the tensile canopy and metal sphere stand for function. Light bending through a drop makes a small thing feel bigger, shown in the caustic reflections and the curved entrance. The nautilus shell and the ripples bring order through radial geometry."
+    "description": "A Drop. The concept looks at the physics of a water drop to answer the client's three words: organized, spacious, functional. A drop pulls itself into a sphere, the most volume for the least surface, so the tensile canopy and metal sphere stand for function. Light bending through a drop makes a small thing feel bigger, shown in the caustic reflections and the curved entrance. The nautilus shell and the ripples stand for order, the way rings move out in turn from where a drop lands."
   },
   {
     "id": "2",
@@ -19,7 +19,7 @@
     "software": "",
     "image": "assets/plates/plate-2.jpg",
     "tile": "assets/plates/plate-2-tile.jpg",
-    "description": "The zoning works like ripples from a centre point. Living, dining and kitchen sit around the middle of the unit and the private and utility areas move outward from there, so circulation stays clear and every zone has its own place."
+    "description": "My first rendered plan, done in markers. The zoning works like ripples from a centre point. Living, dining and kitchen sit around the middle of the unit and the private and utility areas move outward from there, so circulation stays clear and every zone has its own place. At this stage the gym was only a mat in the hallway."
   },
   {
     "id": "2.1",
@@ -30,7 +30,7 @@
     "software": "",
     "image": "assets/plates/plate-2-1.jpg",
     "tile": "assets/plates/plate-2-1-tile.jpg",
-    "description": "The revised plan, which became the base of the maquette. It adds a built-in media board with a rotating TV panel between living and dining, a round shelf column, a quartz counter with a bar overhang, and a gym corner off the bedroom."
+    "description": "The plan after an in-person redline with my professor, now fully inked with dimensions, a legend and callouts. It became the base of the maquette. A round shelf column marks the centre, and a built-in media board with a TV panel that rotates 360° sits between living and dining. The gym moved out of the hallway into its own room on the east side. The plan also adds an L-shaped sofa, a quartz counter with a bar overhang, a walk-in closet and a bay balcony."
   },
   {
     "id": "3",
@@ -42,7 +42,7 @@
     "image": "assets/plates/plate-3-1.jpg",
     "images": ["assets/plates/plate-3-1.jpg", "assets/plates/plate-3-2.jpg"],
     "tile": "assets/plates/plate-3-tile.jpg",
-    "description": "Elevations A and B with full material notes. My client is short and often feels her space was built for tall people, so the key heights, the media board and the round shelf column were set around her reach."
+    "description": "Elevations A and B with full material notes. The client is short and often feels her space was built for tall people, so the key heights, the media board and the round shelf column were set around her reach. The TV turns on a steel pivot post that runs floor to ceiling, with its centre at 1050 mm, and an opal glass dome pendant hangs over the orange drum table."
   },
   {
     "id": "4",
@@ -54,7 +54,7 @@
     "image": "assets/plates/plate-4-1.jpg",
     "images": ["assets/plates/plate-4-1.jpg", "assets/plates/plate-4-2.jpg"],
     "tile": "assets/plates/plate-4-tile.jpg",
-    "description": "Kitchen and gym perspectives, showing the mood and the light and how the rooms stay open and spacious."
+    "description": "Kitchen and gym perspectives, showing the mood and the light and how the rooms stay open. The client starts her day cooking at around 4 AM, so the kitchen gets three orange dome pendants and a wavy blue backsplash. She also loves to exercise, and her treadmill used to be squeezed in where it didn't fit. Now it has its own gym with shelving and a mirror."
   },
   {
     "id": "5",
@@ -65,7 +65,7 @@
     "software": "",
     "image": "assets/plates/plate-5.jpg",
     "tile": "assets/plates/plate-5-tile.jpg",
-    "description": "Blue and orange are complementary: the orange gives a warm centre against the cool tones of the space. LVT runs through the main circulation for a seamless look and durability, anti-slip matting covers the gym, and velvet adds depth."
+    "description": "Blue and orange are complementary, so the orange gives a warm centre against the cool tones of the space. The client prefers bright, bluish light, which is why the palette stays cool overall. White ash LVT runs through the main circulation for a seamless look and durability, and Antique Walnut laminate covers the media board, TV panel and shelf column. The gym gets black anti-slip rubber tile, and the navy velvet sofa, Mandarin Corian drum table and round bouclé rug add depth."
   },
   {
     "id": "6",
@@ -77,6 +77,6 @@
     "image": "assets/plates/plate-6-1.jpg",
     "images": ["assets/plates/plate-6-1.jpg", "assets/plates/plate-6-2.jpg", "assets/plates/plate-6-3.jpg", "assets/plates/plate-6-4.jpg", "assets/plates/plate-6-5.jpg", "assets/plates/plate-6-6.jpg"],
     "tile": "assets/plates/plate-6-tile.jpg",
-    "description": "The final scale model, built on the revised plan. A walk through the unit from the entrance to the private rooms, with the furniture, finishes and colours in place."
+    "description": "The final scale model at 1:40, built on the revised plan. A walk through the unit from the entrance to the private rooms, with the furniture, finishes and colours in place. The centre column is made of stacked round disc shelves with mini books and a plant."
   }
 ]
