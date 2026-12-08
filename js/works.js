@@ -1,5 +1,6 @@
 // Gallery sections (Other Interior Design Works, 3D Works, Other Works).
 // Each section reads data/<data-works>.json. Leave "image" empty to show a grey placeholder.
+// "image" is the tile. Add "images" for a set of pictures and "video" for a YouTube embed.
 (function () {
   var sections = document.querySelectorAll('[data-works]');
   var view = document.querySelector('.work-view');
@@ -91,14 +92,51 @@
   }
 
   // ---- detail view ----
+  // a work can have "images": [...] (a set from one project) and/or "video"
+  // (a YouTube embed link). They show as a row of thumbnails under the picture.
+  var pages = view.querySelector('.work-pages');
+
+  function sheets(w) {
+    var list = (w.images && w.images.length ? w.images : (w.image ? [w.image] : [])).map(function (src) { return { src: src }; });
+    if (w.video) list.unshift({ video: w.video, src: w.image });
+    return list;
+  }
+
+  function showSheet(w, s) {
+    var box = view.querySelector('.work-big');
+    if (s && s.video) {
+      box.innerHTML = '<iframe class="work-big-media" src="' + esc(s.video) + '" title="' + esc(w.title) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>';
+    } else if (s) {
+      box.innerHTML = '<img class="work-big-media" src="' + esc(s.src) + '" alt="' + esc(w.title) + '">';
+    } else {
+      box.innerHTML = media(w, 'work-big-media');
+    }
+  }
+
   function fill() {
     var w = items[current];
     view.querySelector('.work-title').textContent = w.title;
     view.querySelector('.work-year').textContent = w.year;
     view.querySelector('.work-meta').textContent = [w.type, w.software].filter(Boolean).join(' · ');
     view.querySelector('.work-desc').textContent = w.description || '';
-    view.querySelector('.work-big').innerHTML = media(w, 'work-big-media');
+    var list = sheets(w);
+    showSheet(w, list[0]);
+    if (!pages) return;
+    pages.hidden = list.length < 2;
+    pages.innerHTML = list.length < 2 ? '' : list.map(function (s, n) {
+      return '<li><button type="button" data-n="' + n + '" aria-label="' + (s.video ? 'Video' : 'Image ' + (n + 1)) + '"' +
+        (n === 0 ? ' aria-current="true"' : '') + (s.video ? ' class="is-video"' : '') + '>' +
+        (s.src ? '<img src="' + esc(s.src) + '" alt="" loading="lazy">' : '') + '</button></li>';
+    }).join('');
   }
+
+  if (pages) pages.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    showSheet(items[current], sheets(items[current])[+b.dataset.n]);
+    pages.querySelectorAll('button').forEach(function (x) { x.removeAttribute('aria-current'); });
+    b.setAttribute('aria-current', 'true');
+  });
 
   function open(list, i) {
     items = list;
@@ -123,6 +161,7 @@
   }
 
   function close() {
+    view.querySelector('.work-big').innerHTML = '';
     if (view.close) view.close(); else view.removeAttribute('open');
     done();
   }

@@ -2,52 +2,46 @@
   "intro": "Interiors and furniture I modelled and rendered in Blender.",
   "items": [
     {
-      "title": "Korean Café",
+      "title": "Korean-Inspired Family Restaurant",
       "type": "Interior Render",
       "year": "2026",
-      "software": "Blender",
+      "software": "Archicad · Blender",
       "image": "assets/works/korean-cafe-1.jpg",
-      "description": "A Korean café with warm wood, lattice windows and screens, and a skylight over the dining area."
+      "images": [
+        "assets/works/korean-cafe-1.jpg",
+        "assets/works/korean-cafe-2.jpg",
+        "assets/works/korean-cafe-3.jpg",
+        "assets/works/korean-cafe-7.jpg",
+        "assets/works/korean-cafe-9.jpg",
+        "assets/works/korean-cafe-chaeho.jpg",
+        "assets/works/cafe-furniture.jpg"
+      ],
+      "description": "A group project for ID 24 and ID 20 on proxemics, or how people use the space around them. The restaurant is set in Baguio and takes from the Joseon period, inside a space of at most 6 by 7 m. The seating moves from public, to semi-private behind changho lattice, to private behind byeongpung folding screens, with both sociopetal and sociofugal seating. I made the base models in Archicad and did the 3D modelling and all the renders in Blender."
     },
     {
-      "title": "Korean Café: Tea Corner",
+      "title": "CAN'T SEE SH*T IN THE CLUB",
+      "type": "Animated Music Video",
+      "year": "2026",
+      "software": "Blender",
+      "image": "assets/works/club-mv.jpg",
+      "video": "https://www.youtube-nocookie.com/embed/NqXL0Zx1B-E",
+      "description": "An animated music video I made for Joji's song. I animated and rendered it in Blender, with red and purple club lights and heavy motion blur. Music by Joji."
+    },
+    {
+      "title": "Casa Boix Interiors",
       "type": "Interior Render",
       "year": "2026",
       "software": "Blender",
-      "image": "assets/works/korean-cafe-2.jpg",
-      "description": "A closer view of a table set for tea, framed by lattice screens and Korean folk paintings of lotus flowers and figures."
-    },
-    {
-      "title": "Korean Café: Display Shelves",
-      "type": "Interior Render",
-      "year": "2026",
-      "software": "Blender",
-      "image": "assets/works/korean-cafe-3.jpg",
-      "description": "Built-in wood shelves with hidden lighting, holding ceramics, small sculptures and framed art."
-    },
-    {
-      "title": "Café Table and Chairs",
-      "type": "Furniture Render",
-      "year": "2026",
-      "software": "Blender",
-      "image": "assets/works/cafe-furniture.jpg",
-      "description": "One of the furniture pieces I modelled for the Korean café, shown on its own: a dark wood table with two woven-seat chairs."
-    },
-    {
-      "title": "Art Deco Lounge",
-      "type": "Interior Render",
-      "year": "2026",
-      "software": "Blender",
-      "image": "assets/works/art-deco-lounge.jpg",
-      "description": "A navy and gold lounge with a lit bar counter, arched wall panels and fan-shaped sconces. The lighting is kept low and warm."
-    },
-    {
-      "title": "Victorian Room",
-      "type": "Interior Render",
-      "year": "2026",
-      "software": "Blender",
-      "image": "assets/works/victorian-room.jpg",
-      "description": "A Victorian-style room with textured walls, a carved wood cabinet, a scalloped settee and a framed portrait."
+      "image": "assets/works/casa-boix-6.jpg",
+      "images": [
+        "assets/works/casa-boix-6.jpg",
+        "assets/works/casa-boix-10.jpg",
+        "assets/works/casa-boix-2.jpg",
+        "assets/works/casa-boix-1.jpg",
+        "assets/works/casa-boix-3.jpg",
+        "assets/works/casa-boix-5.jpg"
+      ],
+      "description": "Two interiors for Casa Boix, a heritage house in Quiapo, Manila. One is a navy and gold Art Deco lounge with a lit bar counter, arched wall panels and fan-shaped sconces, kept low and warm. The other is a Victorian-style room with textured walls, a carved wood cabinet, a scalloped settee and an oval mirror."
     },
     {
       "title": "Ribbon Corridor",
