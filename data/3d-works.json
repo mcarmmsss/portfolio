@@ -2,7 +2,7 @@
   "intro": "Interiors and furniture I modelled and rendered in Blender.",
   "items": [
     {
-      "title": "Korean-Inspired Family Restaurant",
+      "title": "Ahjumma Mia!",
       "type": "Interior Render",
       "year": "2026",
       "software": "Archicad · Blender",
@@ -16,7 +16,7 @@
         "assets/works/korean-cafe-chaeho.jpg",
         "assets/works/cafe-furniture.jpg"
       ],
-      "description": "A group project for ID 24 and ID 20 on proxemics, or how people use the space around them. The restaurant is set in Baguio and takes from the Joseon period, inside a space of at most 6 by 7 m. The seating moves from public, to semi-private behind changho lattice, to private behind byeongpung folding screens, with both sociopetal and sociofugal seating. I made the base models in Archicad and did the 3D modelling and all the renders in Blender."
+      "description": "A group project for ID 24 and ID 20 on proxemics, or how people use the space around them. Ahjumma Mia! is a Korean-inspired family restaurant set in Baguio, and the design takes from the Joseon period. The whole space is at most 6 by 7 m. The seating moves from public, to semi-private behind changho lattice, to private behind byeongpung folding screens, with both sociopetal and sociofugal seating. I made the base models in Archicad and did the 3D modelling and all the renders in Blender."
     },
     {
       "title": "CAN'T SEE SH*T IN THE CLUB",
@@ -25,10 +25,10 @@
       "software": "Blender",
       "image": "assets/works/club-mv.jpg",
       "video": "https://www.youtube-nocookie.com/embed/NqXL0Zx1B-E",
-      "description": "An animated music video I made for Joji's song. I animated and rendered it in Blender, with red and purple club lights and heavy motion blur. Music by Joji."
+      "description": "An animated music video I made for Joji's song. I did all of it myself in Blender, from the modelling to the animation and rendering. It's lit with red and purple club lights and heavy motion blur. Music by Joji."
     },
     {
-      "title": "Casa Boix Interiors",
+      "title": "Casa Boix: Adaptive Reuse",
       "type": "Interior Render",
       "year": "2026",
       "software": "Blender",
@@ -41,11 +41,11 @@
         "assets/works/casa-boix-3.jpg",
         "assets/works/casa-boix-5.jpg"
       ],
-      "description": "Two interiors for Casa Boix, a heritage house in Quiapo, Manila. One is a navy and gold Art Deco lounge with a lit bar counter, arched wall panels and fan-shaped sconces, kept low and warm. The other is a Victorian-style room with textured walls, a carved wood cabinet, a scalloped settee and an oval mirror."
+      "description": "An adaptive reuse project for Casa Boix, a heritage house in Quiapo, Manila. I designed two interiors for it. One is a navy and gold Art Deco lounge with a lit bar counter, arched wall panels and fan-shaped sconces, kept low and warm. The other is a Victorian-style room with textured walls, a carved wood cabinet, a scalloped settee and an oval mirror. ID 24."
     },
     {
       "title": "Foyer",
-      "type": "Commission · Interior Render",
+      "type": "Commission · Comic Backgrounds",
       "year": "2022",
       "software": "SketchUp",
       "image": "assets/works/foyer-34.jpg",
@@ -57,15 +57,7 @@
         "assets/works/foyer-28.jpg",
         "assets/works/foyer-20.jpg"
       ],
-      "description": "A two-storey foyer I modelled and rendered in SketchUp for a commission. It has arched niches with statues, a balustrade running around the upper floor and a chandelier hanging in the middle."
-    },
-    {
-      "title": "Ribbon Corridor",
-      "type": "Interior Render",
-      "year": "2025",
-      "software": "Blender",
-      "image": "assets/works/ribbon-corridor.jpg",
-      "description": "A corridor hung with yellow ribbon strips and string lights, with a wooden cart and display boards along the way."
+      "description": "Digital interior backgrounds for a comic commission, modelled and rendered in SketchUp. The scene is a two-storey foyer with arched niches holding statues, a balustrade running around the upper floor and a chandelier hanging in the middle."
     }
   ]
 }
