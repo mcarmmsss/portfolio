@@ -42,7 +42,7 @@
     "image": "assets/plates/plate-3-1.jpg",
     "images": ["assets/plates/plate-3-1.jpg", "assets/plates/plate-3-2.jpg"],
     "tile": "assets/plates/plate-3-tile.jpg",
-    "description": "Elevations A and B with material notes. The key heights are set around the client's reach, since she is short."
+    "description": "Elevations A and B with material notes. The key heights are set to accommodate the client's height."
   },
   {
     "id": "4",
