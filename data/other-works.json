@@ -1,6 +1,19 @@
 {
   "items": [
     {
+      "title": "Koi Pond",
+      "type": "Oil Painting",
+      "year": "2025",
+      "software": "",
+      "image": "assets/works/koi-painting.jpg",
+      "images": [
+        "assets/works/koi-painting.jpg",
+        "assets/works/koi-painting-progress.jpg",
+        "assets/works/koi-painting-sketch.jpg"
+      ],
+      "description": "An 8 by 5 ft oil painting of a koi pond, in a varnished mahogany frame. It took about two years: 18 months of painting and 6 months for the varnish to cure. I planned it first as a digital sketch in Clip Studio Paint."
+    },
+    {
       "title": "Crimson Lacrimosa",
       "type": "Webtoon",
       "year": "2025",
