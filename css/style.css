@@ -269,7 +269,8 @@ img.about-photo { object-fit: cover; object-position: 42% 55%; }
   color: var(--grey-text);
 }
 .about-text.col-1 { left: calc(697 * var(--u)); width: calc(634 * var(--u)); }
-.about-text.col-2 { left: calc(1388 * var(--u)); width: calc(369 * var(--u)); }
+/* col-2 sits on the orange end of the gradient, where light grey is unreadable (~1.4:1) */
+.about-text.col-2 { left: calc(1388 * var(--u)); width: calc(369 * var(--u)); color: var(--blue-deep); }
 /* narrow desktops: the 15px text floor needs more room than the scaled section gives */
 @media (min-width: 900.1px) and (max-width: 1240px) { .about { min-height: calc(422 * var(--u) + 480px); } }
 
@@ -663,7 +664,9 @@ body.viewing { overflow: hidden; }
 
   .about-photo { width: min(70vw, 320px); height: auto; aspect-ratio: 545 / 751; margin: 0 auto 28px; }
   .about h2 { text-align: center; }
-  .about-text { width: auto !important; max-width: 34em; margin: 18px auto 0; line-height: 1.5; color: var(--pebble); }
+  /* stacked on phones, all the text lands on the orange part of the gradient */
+  .about-text, .about-text.col-2 { width: auto !important; max-width: 34em; margin: 18px auto 0; line-height: 1.5; color: var(--blue-deep); }
+  .about h2 { color: var(--blue-deep); }
 
   .contact { min-height: 40vh; }
 
