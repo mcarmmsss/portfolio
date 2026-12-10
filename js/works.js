@@ -17,7 +17,7 @@
   }
 
   function line(w) {
-    return [w.title, w.type, w.year, w.software].filter(Boolean).join(' · ');
+    return [w.title, w.type, w.year, w.software].filter(Boolean).join(' | ');
   }
 
   function media(w, cls) {
@@ -26,10 +26,10 @@
   }
 
   function card(w, i) {
-    var rest = [w.type, w.year, w.software].filter(Boolean).join(' · ');
+    var rest = [w.type, w.year, w.software].filter(Boolean).join(' | ');
     return '<li><button type="button" class="work" data-i="' + i + '" aria-label="' + esc(line(w)) + '">' +
       media(w, 'work-media') + '<span class="work-line"><span>' + esc(w.title) + '</span>' +
-      (rest ? '<span class="work-rest"> · ' + esc(rest) + '</span>' : '') + '</span></button></li>';
+      (rest ? '<span class="work-rest"> | ' + esc(rest) + '</span>' : '') + '</span></button></li>';
   }
 
   sections.forEach(function (sec) {
@@ -117,7 +117,7 @@
     var w = items[current];
     view.querySelector('.work-title').textContent = w.title;
     view.querySelector('.work-year').textContent = w.year;
-    view.querySelector('.work-meta').textContent = [w.type, w.software].filter(Boolean).join(' · ');
+    view.querySelector('.work-meta').textContent = [w.type, w.software].filter(Boolean).join(' | ');
     view.querySelector('.work-desc').textContent = w.description || '';
     var list = sheets(w);
     showSheet(w, list[0]);

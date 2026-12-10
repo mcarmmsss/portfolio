@@ -6,7 +6,7 @@
       "year": "2026",
       "software": "",
       "image": "assets/works/coella.jpg",
-      "description": "A shopfront window for Coella, a brand that makes modern Filipino outdoor furniture from wound rope and woven straps. The goal was to turn their Manila FAME booth into a mall shopfront while keeping the look that already works for the brand, so the furniture stays the focus. Fixtures that stay, like the terrazzo platform and brass letters, are chosen to last. Parts that change, like the kawayan slat dividers, can be rearranged for each new collection. ID 133A Materials for Interior Design, Plate 2.",
+      "description": "A shopfront window display for Coella, a Filipino outdoor furniture brand, adapted from their Manila FAME booth. ID 133A Materials for Interior Design, Plate 2.",
       "images": [
         "assets/works/coella.jpg",
         "assets/works/coella-2.jpg",
@@ -27,7 +27,7 @@
         "assets/works/chilaw-4.jpg",
         "assets/works/chilaw-5.jpg"
       ],
-      "description": "A pair project with Anot for ID 44 Historical Styles III. The lamp takes after the steel-frame buildings of the Chicago School: stackable modular boxes with an exposed metal frame and frosted panels, kept simple, functional and honest to its materials. We designed it, sketched it out, then built it with an aluminium frame and bolts."
+      "description": "A modular lamp inspired by the Chicago School, built with an aluminium frame and frosted panels. A pair project with Anot for ID 44 Historical Styles III."
     },
     {
       "title": "Art Nouveau × Maranao Okir",
@@ -39,7 +39,7 @@
         "assets/works/okir-pattern.jpg",
         "assets/works/okir-board.jpg"
       ],
-      "description": "A wallpaper pattern that mixes Art Nouveau with Maranao okir. The whiplash curves and tall stems overlap the way okir's climbing plant forms do. Sarimanok birds perch along the vines, makahiya leaves grow from the stems, and okir ferns, leaves and buds fill the gaps. The metallic gold, common on period wallpapers, also recalls Maranao royal yellow. ID 44 Historical Styles III."
+      "description": "A wallpaper pattern that combines Art Nouveau with Maranao okir. ID 44 Historical Styles III."
     },
     {
       "title": "Under the Salakot Roof",
@@ -47,7 +47,7 @@
       "year": "2026",
       "software": "",
       "image": "assets/works/salakot-roof.jpg",
-      "description": "A narrow-lot house in Quezon City for an extended family of five. Narrow lots block cross-breezes and trap heat, so the house borrows the form of the salakot to pull air through and up, working with wind and stack ventilation instead of relying on air conditioning. The board covers the problem statement, space matrix, bubble and parti diagrams, and photos of the sketch model. Arch 20."
+      "description": "A narrow-lot house in Quezon City for a family of five, with a salakot-shaped roof for natural ventilation. The board shows the programming, diagrams and sketch model. Arch 20."
     },
     {
       "title": "Casa Consulado: Adaptive Reuse",
@@ -55,7 +55,7 @@
       "year": "2025",
       "software": "",
       "image": "assets/works/casa-consulado.jpg",
-      "description": "An adaptive reuse idea for Casa Consulado, a 1926 bahay na bato in Quiapo, Manila. I imagined it as a heritage café by day, serving Filipino-Spanish food on the ground floor, and a hidden speakeasy by night on the second floor. The moodboards set a warm heritage look for the café and a darker, Art Deco mood for the speakeasy. ID 24, Exercise 1.",
+      "description": "Moodboards for turning Casa Consulado, a 1926 bahay na bato in Quiapo, into a heritage café by day and a speakeasy by night. ID 24, Exercise 1.",
       "images": [
         "assets/works/casa-consulado.jpg",
         "assets/works/casa-consulado-2.jpg"
@@ -67,7 +67,7 @@
       "year": "2026",
       "software": "",
       "image": "assets/works/ceramic-plate.jpg",
-      "description": "A plate inspired by Wedgwood Jasperware, with its matte blue ground and white raised relief. It takes the Neoclassical laurel and lyre motifs and updates them with an Art Deco sunburst and geometric banding. It's meant for the formal dining room of a high-end restaurant, both as tableware and as a wall display piece. ID 123 Visual and Applied Arts."
+      "description": "A decorative plate inspired by Wedgwood Jasperware with Art Deco details, designed for a high-end restaurant. ID 123 Visual and Applied Arts."
     },
     {
       "title": "North Harbor",
@@ -75,7 +75,7 @@
       "year": "2024",
       "software": "",
       "image": "assets/works/north-harbor.jpg",
-      "description": "A model study photographed outdoors to see how its form casts shadows at 10:00 AM and 2:00 PM. Arch 10."
+      "description": "A model photographed outdoors to study its shadows at 10:00 AM and 2:00 PM. Arch 10."
     }
   ]
 }

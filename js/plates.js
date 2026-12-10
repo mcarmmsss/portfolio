@@ -27,7 +27,7 @@
   function buildGrid(plates) {
     grid.innerHTML = plates.map(function (p, i) {
       return '<li><a href="plate.html?p=' + encodeURIComponent(p.id) + '" style="--i:' + i + '" aria-label="' + esc(p.title + ': ' + p.name) + '">' +
-        media(p, 'tile') + '<span class="plate-cap">' + esc(p.title + ' · ' + p.name) + '</span></a></li>';
+        media(p, 'tile') + '<span class="plate-cap">' + esc(p.title + ' | ' + p.name) + '</span></a></li>';
     }).join('');
   }
 
@@ -37,7 +37,7 @@
     var p = plates[i];
     var next = plates[(i + 1) % plates.length];
 
-    document.title = p.title + ' · ' + p.name + ' | Maria Carmerita Gaddi';
+    document.title = p.title + ' | ' + p.name + ' | Maria Carmerita Gaddi';
     page.querySelector('.plate-title').textContent = p.title;
     page.querySelector('.plate-year').textContent = p.year;
     var box = page.querySelector('.plate-media');

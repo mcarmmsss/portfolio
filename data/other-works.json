@@ -6,7 +6,7 @@
       "year": "2025",
       "software": "Clip Studio Paint",
       "image": "assets/works/crimson-lacrimosa.jpg",
-      "description": "Cover art for my webtoon, Crimson Lacrimosa. Some of the chapter backgrounds are scenes I built and rendered in Blender."
+      "description": "Cover art for my webtoon. Some of the chapter backgrounds are rendered in Blender."
     },
     {
       "title": "Bucciarati",
@@ -14,7 +14,7 @@
       "year": "2021",
       "software": "",
       "image": "assets/works/bucciarati.jpg",
-      "description": "Fan art of Bruno Bucciarati from JoJo's Bizarre Adventure: Golden Wind, drawn with a gold and angel theme. First posted on DeviantArt."
+      "description": "Fan art of Bruno Bucciarati from JoJo's Bizarre Adventure. First posted on DeviantArt."
     },
     {
       "title": "Student Portfolio",
@@ -22,7 +22,7 @@
       "year": "2024",
       "software": "",
       "image": "assets/works/student-portfolio.jpg",
-      "description": "A page from my first-year portfolio of freehand drawing exercises, covering 3-D shapes, pencil rendering and one-point perspective. ID 11."
+      "description": "A page of freehand drawing exercises from my first-year portfolio. ID 11."
     }
   ]
 }
