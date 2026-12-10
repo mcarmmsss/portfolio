@@ -92,6 +92,22 @@ main { position: relative; z-index: 1; }
 .back-btn svg, .back-link svg { width: calc(32 * var(--u)); height: calc(53 * var(--u)); min-width: 14px; min-height: 22px; }
 .menu-btn svg { width: calc(76 * var(--u)); height: calc(76 * var(--u)); min-width: 32px; min-height: 32px; }
 
+/* MC monogram (figma: MC logos, option 1). Top-left on the cover; on desktop the scrolled bar
+   is already full (arrow, menu, 6 links), so it fades out there. Phones keep it. */
+.site-logo {
+  position: absolute;
+  left: calc(68 * var(--u));
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--pebble);
+  filter: drop-shadow(0 1px 0.5px rgba(0,0,0,0.3));
+  transition: color 0.25s, opacity 0.3s, visibility 0.3s;
+}
+.site-logo svg { display: block; height: max(40px, calc(96 * var(--u))); width: auto; }
+.site-logo:hover, .site-logo:focus-visible { color: var(--flame); }
+.scrolled .site-logo { opacity: 0; visibility: hidden; }
+.light .site-logo { color: var(--blue-deep); filter: none; }
+
 .nav-list {
   display: flex;
   align-items: center;
@@ -579,6 +595,8 @@ body.viewing { overflow: hidden; }
   .header-tools { opacity: 1; visibility: visible; width: auto; overflow: visible; margin: 0; gap: 18px; }
   .site-header.scrolled { padding-left: 16px; }
   .scrolled .header-tools { gap: 18px; margin: 0; }
+  .site-logo, .scrolled .site-logo { position: static; transform: none; order: 2; margin: 0 0 0 auto; opacity: 1; visibility: visible; }
+  .site-logo svg { height: 40px; }
   .back-btn { visibility: hidden; }
   .scrolled .back-btn { visibility: visible; }
   .nav-list {
