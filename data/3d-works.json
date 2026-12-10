@@ -2,6 +2,21 @@
   "intro": "Interiors and furniture I modelled and rendered in Blender.",
   "items": [
     {
+      "title": "Jose Rizal Multi-Purpose Center",
+      "type": "Interior Specs and Arch Viz",
+      "year": "2026",
+      "software": "Blender",
+      "image": "assets/works/rizal-10.jpg",
+      "images": [
+        "assets/works/rizal-10.jpg",
+        "assets/works/rizal-05.jpg",
+        "assets/works/rizal-09.jpg",
+        "assets/works/rizal-07.jpg",
+        "assets/works/rizal-12.jpg"
+      ],
+      "description": "Interiors for a proposed two-storey multi-purpose center in Calamba City. I worked on the specifications and interior changes and made the renders in Blender."
+    },
+    {
       "title": "Ahjumma Mia!",
       "type": "Interior Render",
       "year": "2026",
